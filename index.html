@@ -1,514 +1,1545 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>ECMS User Guide</title><style>
-:root{--ink:#1B2430;--head:#0B2545;--muted:#5B6478;--link:#1657CE;--line:#DCE1EA;--line2:#EAEDF3;--code:#F5F7FB;--navy:#0B2545;--accent:#1657CE;--do:#1657CE;--res:#1E8E5A;--soft:#F5F7FB;--warn:#B8860B;--brandA:#0072CE;--brandB:#00A65A;--brandC:#F5A623;--brandD:#D0103A;}
-*{box-sizing:border-box;} html{scroll-behavior:smooth;}
-body{margin:0;color:var(--ink);background:#fff;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.65;font-size:16px;}
-a{color:var(--link);text-decoration:none;} a:hover{text-decoration:underline;}
-.topbar{position:sticky;top:0;z-index:10;box-shadow:0 1px 0 var(--line);}
-.tb-top{background:#fff;border-bottom:1px solid var(--line);}
-.tb-top .in{max-width:1260px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:12px;}
-.doe-logo{display:flex;align-items:baseline;gap:1px;font-weight:800;font-size:20px;letter-spacing:.2px;}
-.doe-logo b:nth-child(1){color:var(--brandA);} .doe-logo b:nth-child(2){color:var(--brandC);} .doe-logo b:nth-child(3){color:var(--brandB);} .doe-logo b:nth-child(4){color:var(--brandD);}
-.doe-sub{color:var(--muted);font-size:12.5px;padding-left:10px;border-left:1px solid var(--line);}
-.tb-bottom{background:var(--navy);}
-.tb-bottom .in{max-width:1260px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:22px;}
-.ecms-brand{color:#fff;font-weight:700;font-size:15px;letter-spacing:.3px;}
-.topnav{display:flex;gap:24px;margin-left:6px;}
-.topnav a{color:#cfe0fb;font-weight:600;font-size:13.5px;}
-.topnav a.cur{color:#fff;}
-@media (max-width:760px){.topnav{display:none;}}
-.wrap{max-width:1180px;margin:0 auto;padding:8px 32px 60px;}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0B2545,#1657CE);color:#fff;border-radius:14px;padding:40px 42px;margin:26px 0 6px;}
-.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07);}
-.hero::before{content:"";position:absolute;right:70px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05);}
-.hero .eyebrow{position:relative;z-index:1;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#BFD3F5;font-weight:700;}
-.hero h1{position:relative;z-index:1;color:#fff;margin:10px 0 10px;font-size:32px;}
-.hero p{position:relative;z-index:1;color:#E4ECFB;margin:0;font-size:16px;max-width:700px;}
-.statbar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 6px;}
-.stat{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff;}
-.stat .n{font-size:24px;font-weight:800;color:var(--head);line-height:1;}
-.stat .t{font-size:12.5px;color:var(--muted);margin-top:6px;}
-h2{font-size:22px;color:var(--head);font-weight:700;margin:38px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line);}
-p.lead{margin:8px 0 4px;color:var(--muted);font-size:15px;}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:20px 0;}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:22px 24px;background:#fff;transition:.15s;position:relative;}
-.card:hover{box-shadow:0 8px 22px rgba(11,37,69,.10);border-color:#c9dcf7;transform:translateY(-2px);}
-.card .ic{width:42px;height:42px;border-radius:10px;background:#EAF2FE;display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:14px;}
-.card .ic svg{width:22px;height:22px;}
-.card .k{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:700;}
-.card h3{margin:6px 0 8px;font-size:18px;color:var(--head);}
-.card p{margin:0 0 14px;color:var(--muted);font-size:14px;}
-.card .meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;}
-.chip{font-size:11.5px;font-weight:600;color:var(--navy);background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:3px 10px;}
-.chip-phase1{color:var(--warn,#B8860B);background:#FBF3E0;border:1px solid #E8D4A0;}
-.chip.soon{color:var(--warn);background:#FFF8E8;border-color:#F0DDA6;}
-.card a.open{margin-top:auto;font-weight:700;color:var(--accent);}
-.card.disabled{opacity:.72;}
-.card.disabled h3{color:var(--muted);}
-.card .soonlbl{font-weight:700;color:var(--muted);}
-.callout{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:14px 18px;margin:14px 0;font-size:14.5px;}
-.glossary-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;}
-.glossary-table th,.glossary-table td{border:1px solid var(--line);padding:9px 13px;text-align:left;vertical-align:top;}
-.glossary-table th{background:var(--soft);color:var(--head);font-weight:700;}
-.glossary-table td:first-child{font-weight:700;color:var(--head);white-space:nowrap;}
-.jump-glossary{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:600;}
-.site-footer{background:var(--navy);color:#fff;margin-top:48px;}
-.site-footer .ft-in{max-width:1180px;margin:0 auto;padding:22px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;}
-.ft-left b{font-size:14px;} .ft-left div{color:#B9C7E3;font-size:12.5px;margin-top:4px;}
-.ft-nav{display:flex;gap:20px;flex-wrap:wrap;}
-.ft-nav a{color:#fff;font-size:13px;}
-.ft-sub{margin:0;padding:0 32px 30px;max-width:1180px;margin:0 auto;color:#8FA3C6;font-size:12px;}
-@media (max-width:900px){.cards,.statbar{grid-template-columns:1fr;}}
-</style></head>
-<body>
-<div class="topbar">
-  <div class="tb-top"><div class="in">
-    <span class="doe-logo"><b>N</b><b>Y</b><b>C</b></span>
-    <span class="doe-sub">Department of Education &middot; Division of Early Childhood Education</span>
-  </div></div>
-  <div class="tb-bottom"><div class="in">
-    <span class="ecms-brand">ECMS User Guide</span>
-    <nav class="topnav"><a href="index.html" class="cur">Home</a></nav>
-  </div></div>
-</div>
-<div class="wrap">
-  <main id="top">
-    <div class="hero">
-      <p class="eyebrow">Early Childhood Management System &middot; Step-by-step training</p>
-      <h1>ECMS User Guide</h1>
-      <p>Your hub for illustrated, step-by-step guides to every major ECMS workflow &mdash; from setting up a new
-      CBO or FCCN vendor through enrollment, attendance, budgets, invoicing, change requests, and reporting.
-      Select a guide
-      below to open it. Each guide shows real screens with the exact clicks (<strong>DO</strong>) and the
-      exact result (<strong>RESULT</strong>) to expect at every step.</p>
-      <a class="jump-glossary" href="#glossary">New to ECMS? See the Acronym Glossary (PSG, FCCN, CBO&hellip;) &darr;</a>
-    </div>
-    <div class="statbar">
-      <div class="stat"><div class="n">19</div><div class="t">Published guides</div></div>
-      <div class="stat"><div class="n">100%</div><div class="t">Illustrated with real ECMS screenshots</div></div>
-      <div class="stat"><div class="n">UAT</div><div class="t">Screens captured in the ECMS UAT sandbox</div></div>
-    </div>
-
-    <h2 id="guides">Guides</h2>
-    <p class="lead">Each guide is self-contained and pairs every step with a clear <strong>DO</strong> (what to
-    click, type, or select) and <strong>RESULT</strong> (what you should see happen next), illustrated with a
-    real screenshot.</p>
-
-    <div class="cards" id="cards">
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <div class="k">Guide 1 &middot; Navigation &amp; Profile</div>
-        <h3>Site Navigation &amp; Profile Settings</h3>
-        <p>The basics every ECMS user needs first: the homepage, bell notifications, pinning list views,
-        editing/deleting/changing owner on a record, search, the App Launcher &mdash; plus updating your own
-        profile, password, language/time zone, email signature, and notification preferences.</p>
-        <div class="meta"><span class="chip">16 steps</span><span class="chip">~14 min read</span></div>
-        <a class="open" href="guide-01-site-navigation-profile-settings.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg></div>
-        <div class="k">Guide 2 &middot; Site &amp; Vendor Setup</div>
-        <h3>Vendor &amp; Site Setup (CBO)</h3>
-        <p>Create a new Community-Based Organization account, add its physical site, assign a site contact,
-        provision that contact with a vendor portal login, and manage ongoing site closure/reopen and
-        vendor staff tracking.</p>
-        <div class="meta"><span class="chip">18 steps</span><span class="chip">~18 min read</span></div>
-        <a class="open" href="guide-02-vendor-site-setup-cbo.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M4 12a8 8 0 0 1 14-5"/><path d="M20 12a8 8 0 0 1-14 5"/></svg></div>
-        <div class="k">Guide 3 &middot; Site &amp; Vendor Setup</div>
-        <h3>FCCN Network &amp; Provider Setup</h3>
-        <p>Set up a Family Child Care Network account and affiliate individual home-based FCC Providers with it.</p>
-        <div class="meta"><span class="chip">11 steps</span><span class="chip">~10 min read</span></div>
-        <a class="open" href="guide-03-fccn-network-provider-setup.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div>
-        <div class="k">Guide 4 &middot; Contracts</div>
-        <h3>Contracts &amp; Seats</h3>
-        <p>Create a contract and contract period for a vendor, define funded seats, use the
-        FY Seat Planning app to draft/publish an upcoming fiscal year's full seat dataset, and view/edit
-        live seat capacity at a single site.</p>
-        <div class="meta"><span class="chip">15 steps</span><span class="chip">~16 min read</span></div>
-        <a class="open" href="guide-04-contracts-seats.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-        <div class="k">Guide 5 &middot; Enrollments</div>
-        <h3>Enrollments &mdash; CBO</h3>
-        <p>Finish a MySchools draft enrollment, submit it for review, and track it through DOE approval,
-        registration packet requirements, Admit Code assignment, ACCIS eligibility, auto-approval, and the
-        CBO-only SDY+ tracker.</p>
-        <div class="meta"><span class="chip">17 steps</span><span class="chip">~21 min read</span></div>
-        <a class="open" href="guide-05-enrollments-cbo.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <div class="k">Guide 6 &middot; Enrollments</div>
-        <h3>Enrollments &mdash; FCCN</h3>
-        <p>The same enrollment workflow from the FCCN side, with each place a home-Provider affiliation
-        changes the process called out explicitly.</p>
-        <div class="meta"><span class="chip">9 steps</span><span class="chip">~11 min read</span></div>
-        <a class="open" href="guide-06-enrollments-fccn.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
-        <div class="k">Guide 7 &middot; Enrollments</div>
-        <h3>Summer Enrollments</h3>
-        <p>The automated summer-enrollment lifecycle &mdash; auto-creation for EDY/CTL seat types, vendor
-        review and submission, auto-approval, late-submission handling, and the manual-creation fallback.</p>
-        <div class="meta"><span class="chip">12 steps</span><span class="chip">~13 min read</span></div>
-        <a class="open" href="guide-07-summer-enrollments.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/></svg></div>
-        <div class="k">Guide 8 &middot; Attendance</div>
-        <h3>Attendance &mdash; CBO</h3>
-        <p>Record daily attendance for enrolled students and certify a full month before invoicing.</p>
-        <div class="meta"><span class="chip">9 steps</span><span class="chip">~9 min read</span></div>
-        <a class="open" href="guide-08-attendance-cbo.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <div class="k">Guide 9 &middot; Attendance</div>
-        <h3>Attendance &mdash; FCCN / SDY (TITO)</h3>
-        <p>How clock-in/clock-out (TITO) attendance for extended-day and SDY seats differs from standard
-        CBO attendance, plus the 176-day attendance limit and FCCN calendar management.</p>
-        <div class="meta"><span class="chip">10 steps</span><span class="chip">~13 min read</span></div>
-        <a class="open" href="guide-09-attendance-fccn-sdy-tito.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <div class="k">Guide 10 &middot; Budgets</div>
-        <h3>Budget Creation &amp; Approval</h3>
-        <p>Build a site's yearly budget and follow it through the OA &rarr; OD review chain &mdash; including
-        what happens on rejection, per the Hierarchical Rejection Workflow.</p>
-        <div class="meta"><span class="chip">11 steps</span><span class="chip">~15 min read</span></div>
-        <a class="open" href="guide-10-budget-creation-approval.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/><path d="M9 3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M9 12h6M9 16h6"/></svg></div>
-        <div class="k">Guide 11 &middot; Invoices</div>
-        <h3>Invoice Creation &amp; Payment</h3>
-        <p>Submit a monthly invoice against certified attendance and an approved budget, through OA &rarr; OD
-        review (with Reassign), Funding Allocation, batch FAMIS status refresh, Advance Payment invoices, and
-        third-level Central Approval, on to FAMIS payment.</p>
-        <div class="meta"><span class="chip">14 steps</span><span class="chip">~19 min read</span></div>
-        <a class="open" href="guide-11-invoice-creation-payment.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 12h6M9 16h4"/></svg></div>
-        <div class="k">Guide 12 &middot; Enrollments</div>
-        <h3>Change Requests</h3>
-        <p>Request a change to an active enrollment &mdash; seat type, class, or a full discharge &mdash;
-        through the same Enrollment Change Request wizard.</p>
-        <div class="meta"><span class="chip">10 steps</span><span class="chip">~12 min read</span></div>
-        <a class="open" href="guide-12-change-requests.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.1-2.8-2.8L7 14"/></svg></div>
-        <div class="k">Guide 13 &middot; Reporting</div>
-        <h3>Reporting &amp; Dashboards</h3>
-        <p>Find and use ECMS's pre-built reports and dashboards, refresh/save a dashboard, build
-        a new one with widgets, and create a new report &mdash; internal and vendor-side views compared.</p>
-        <div class="meta"><span class="chip">15 steps</span><span class="chip">~17 min read</span></div>
-        <a class="open" href="guide-13-reporting-dashboards.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <div class="k">Guide 14 &middot; Student Screening</div>
-        <h3>Student Screening</h3>
-        <p>The developmental screening record created automatically with every regular enrollment &mdash;
-        how DOE checks its status, and how a CBO vendor enters the actual screening results.</p>
-        <div class="meta"><span class="chip">6 steps</span><span class="chip">~7 min read</span><span class="chip chip-phase1">Phase 1</span></div>
-        <a class="open" href="guide-14-student-screening.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
-        <div class="k">Guide 15 &middot; Incident Reporting</div>
-        <h3>Incident Reporting</h3>
-        <p>How a vendor reports a safety, facility, or program incident, and how DOE tracks it from intake
-        through investigation and closure &mdash; built on Salesforce's Case object.</p>
-        <div class="meta"><span class="chip">6 steps</span><span class="chip">~8 min read</span><span class="chip chip-phase1">Phase 1</span></div>
-        <a class="open" href="guide-15-incident-reporting.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg></div>
-        <div class="k">Guide 16 &middot; Monitoring</div>
-        <h3>Monitoring (Checklists)</h3>
-        <p>How DOE builds and sends a monitoring Checklist to a vendor from a reusable template, and how
-        the vendor responds &mdash; confirmed live end to end, from creation through completion.</p>
-        <div class="meta"><span class="chip">4 steps</span><span class="chip">~6 min read</span><span class="chip chip-phase1">Phase 1</span></div>
-        <a class="open" href="guide-16-monitoring-checklists.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <div class="k">Guide 17 &middot; Coaching Log</div>
-        <h3>Coaching Log</h3>
-        <p>How DOE and FCCN coaching/support staff log a site visit, link it to a coaching Goal, and fill in
-        a detailed classroom Fidelity Tool assessment &mdash; internal-only, confirmed live.</p>
-        <div class="meta"><span class="chip">4 steps</span><span class="chip">~6 min read</span><span class="chip chip-phase1">Phase 1</span></div>
-        <a class="open" href="guide-17-coaching-log.html">Open guide &rarr;</a>
-      </div>
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5M17 4l3 3-3 3M7 14l-3 3 3 3"/></svg></div>
-        <div class="k">Guide 18 &middot; Procurement</div>
-        <h3>Provider Procurement</h3>
-        <p>How ECMS tracks a prospective FCC Provider's application and vetting process, and how DOE tracks
-        RFP/RFI funding opportunities &mdash; includes a real live approval validation rule.</p>
-        <div class="meta"><span class="chip">5 steps</span><span class="chip">~7 min read</span><span class="chip chip-phase1">Phase 1</span></div>
-        <a class="open" href="guide-18-provider-procurement.html">Open guide &rarr;</a>
-      </div>
-
-    </div>
-
-    <h2 id="admin">Administrator Guide</h2>
-    <p class="lead">A separate guide for <strong>DOE/ECMS system administrators</strong> &mdash; provisioning
-    users, assigning Profiles, Permission Set Groups, and the CBO-specific User Functions picklist, and
-    managing Queues. Not needed for day-to-day ECMS use by Operations staff, vendors, or FCCN network staff
-    &mdash; see the Guides above for that.</p>
-
-    <div class="cards">
-
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-        <div class="k">Guide 19 &middot; Administration</div>
-        <h3>Administrator Guide</h3>
-        <p>How to provision ECMS users and manage their access &mdash; Profiles, Permission Set Groups, the
-        CBO-specific User Functions picklist, Queues/case routing, post-provision validation, and
-        deactivation/offboarding. For system administrators only.</p>
-        <div class="meta"><span class="chip">14 steps</span><span class="chip">~22 min read</span><span class="chip">Admin-only</span></div>
-        <a class="open" href="guide-19-administrator-guide.html">Open guide &rarr;</a>
-      </div>
-
-    </div>
-
-    <h2 id="glossary">Acronym Glossary</h2>
-    <p class="lead">This collection uses a lot of ECMS- and DOE-specific shorthand. If you're new, keep this
-    page open in another tab the first few times you read a guide.</p>
-    <table class="glossary-table">
-      <tr><th>Term</th><th>What it means</th></tr>
-      <tr><td>ECMS</td><td>Early Childhood Management System &mdash; the Salesforce platform this entire guide
-      collection covers.</td></tr>
-      <tr><td>DOE</td><td>(NYC) Department of Education.</td></tr>
-      <tr><td>CBO</td><td>Community-Based Organization &mdash; a vendor that runs childcare sites under a
-      direct contract with DOE.</td></tr>
-      <tr><td>FCCN</td><td>Family Childcare Network &mdash; a vendor that oversees a network of individual
-      Family Childcare (FCC) Providers, rather than running sites itself.</td></tr>
-      <tr><td>FCC</td><td>Family Childcare &mdash; the broader program under which FCCNs and their affiliated
-      Providers operate.</td></tr>
-      <tr><td>GFDC</td><td>Group Family Day Care &mdash; the license/site type most individual FCC Providers
-      hold.</td></tr>
-      <tr><td>PSG</td><td>Permission Set Group &mdash; a bundle of permissions assigned to a user. This is the
-      real differentiator between ECMS personas for Internal DOE and FCCN users (see the Administrator
-      Guide). A user typically holds several PSGs at once.</td></tr>
-      <tr><td>Apex Sharing</td><td>Salesforce's programmatic (Apex-code-driven) way of granting record access,
-      as opposed to standard point-and-click sharing rules. ECMS uses Apex sharing keyed off the <code>ECMS
-      User Functions</code> picklist to control what a CBO vendor Contact can see.</td></tr>
-      <tr><td>Experience User<br/>(Experience Cloud User)</td><td>A Salesforce "portal" login used by external
-      personas (CBO vendor staff, FCCN network staff) to access ECMS through a dedicated customer/partner
-      portal space, instead of logging into the standard internal Salesforce UI the way DOE staff do.</td></tr>
-      <tr><td>OA / OD</td><td>Operations Analyst / Operations Director &mdash; the two-step internal DOE
-      approval chain most Budgets and Invoices go through. "DOD" (Deputy Operations Director) approves
-      alongside/in place of an OD in some workflows.</td></tr>
-      <tr><td>SDY</td><td>School Day Year &mdash; the standard (non-extended) seat/schedule type.</td></tr>
-      <tr><td>EDY</td><td>Extended Day (Year) &mdash; an extended-hours seat/schedule type that requires an
-      ACCIS eligibility check on submission.</td></tr>
-      <tr><td>EDFY</td><td>The Birth-to-Two/2K extended-day seat type. Unlike EDY, it does <em>not</em>
-      require an ACCIS check.</td></tr>
-      <tr><td>BTF</td><td>Birth-To-Five &mdash; a Contract Type spanning infant through Pre-K seats.</td></tr>
-      <tr><td>HS-CTL</td><td>Head Start / Head Start-CTL &mdash; a seat type tied to the federal Head Start
-      program.</td></tr>
-      <tr><td>LPT</td><td>Legacy Payment Terms &mdash; an older contract structure with its own distinct
-      invoicing schedule, covered separately in the Invoice Creation &amp; Payment guide/tracker.</td></tr>
-      <tr><td>CR</td><td>Change Request &mdash; e.g. an Enrollment Change Request, used to change a Class,
-      Seat Type, Program Type, or to request a Discharge after an enrollment is already Active.</td></tr>
-      <tr><td>RFP / RFI</td><td>Request for Proposal / Request for Information &mdash; procurement
-      opportunities tracked in the Provider Procurement guide.</td></tr>
-      <tr><td>FAMIS</td><td>Financial Accounting Management Information System &mdash; DOE's core financial
-      system. ECMS posts approved Budgets/Invoices to FAMIS for payment processing, and pulls back payment
-      status.</td></tr>
-      <tr><td>ACCIS</td><td>An external childcare-subsidy eligibility system run by NYC's Social Services
-      agency (not DOE). ECMS checks it for Extended Day (EDY) enrollments before they can be finalized.</td></tr>
-      <tr><td>LCGMS</td><td>DOE's master directory of every school, site, and building in the city. ECMS
-      checks it to confirm an enrollment's site actually exists and is open, and to look up accessibility
-      information.</td></tr>
-      <tr><td>OCFS</td><td>The state office that licenses Family Childcare Providers (recorded on a Provider
-      Account as its OCFS License Number).</td></tr>
-      <tr><td>CDA</td><td>Child Development Associate &mdash; a staff credential tracked on Site Staff
-      records.</td></tr>
-      <tr><td>OTPS</td><td>Other-Than-Personal-Service costs (e.g. supplies, rent) &mdash; as distinct from
-      staff wages/fringe benefits, on a Budget.</td></tr>
-      <tr><td>UAT</td><td>User Acceptance Testing &mdash; the environment/phase most of this guide
-      collection's screenshots were captured in.</td></tr>
-    </table>
-
-  </main>
-
-</div>
-<div class="site-footer">
-  <div class="ft-in">
-    <div class="ft-left"><b>NYC DOE &middot; Division of Early Childhood Education</b><div>Early Childhood Management System (ECMS)</div></div>
-    <nav class="ft-nav"><a href="index.html">User Guide Home</a></nav>
-  </div>
-</div>
-<p class="ft-sub">Internal training material &middot; ECMS UAT sandbox screenshots &middot; not for external distribution.</p>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECMS FCC user guide</title>
+<meta name="claude:search" content="A step-by-step user guide for the ECMS early childhood system, Family Child Care Network release. Modules with numbered steps and screenshots, from vendor setup through enrollments, attendance, screenings, coaching logs, incidents, checklists and reports. Green and pink handbook layout with a module list.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-.askq-fab{position:fixed;bottom:24px;right:24px;z-index:1000;background:var(--navy);color:#fff;border:none;border-radius:999px;padding:14px 22px;font-weight:700;font-size:14px;font-family:inherit;box-shadow:0 6px 20px rgba(11,37,69,.35);cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .15s,transform .15s;}
-.askq-fab:hover{background:var(--accent);transform:translateY(-1px);}
-.askq-fab svg{width:18px;height:18px;flex-shrink:0;}
-.askq-overlay{position:fixed;inset:0;background:rgba(11,37,69,.55);z-index:1001;display:none;align-items:center;justify-content:center;padding:20px;}
-.askq-overlay.askq-open{display:flex;}
-.askq-modal{background:#fff;border-radius:12px;max-width:480px;width:100%;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:90vh;overflow:auto;}
-.askq-modal h3{margin:0 0 6px;color:var(--navy);font-size:20px;font-weight:700;}
-.askq-modal .askq-sub{font-size:13.5px;color:var(--muted);margin:0 0 16px;}
-.askq-ctx{font-size:12.5px;color:var(--navy);margin:0 0 18px;padding:9px 12px;background:var(--soft);border:1px solid var(--line);border-radius:6px;}
-.askq-modal label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:14px 0 6px;}
-.askq-modal textarea,.askq-modal input{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px;font-family:inherit;box-sizing:border-box;}
-.askq-modal textarea{min-height:90px;resize:vertical;}
-.askq-modal textarea:focus,.askq-modal input:focus{outline:2px solid var(--accent);outline-offset:1px;}
-.askq-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
-.askq-btn-cancel{background:#fff;border:1px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:700;font-size:14px;font-family:inherit;}
-.askq-btn-cancel:hover{background:var(--soft);}
-.askq-btn-submit{background:var(--accent);border:none;color:#fff;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:700;font-size:14px;font-family:inherit;}
-.askq-btn-submit:hover{background:var(--navy);}
-.askq-btn-submit:disabled{opacity:.6;cursor:default;}
-.askq-success{color:var(--res);font-weight:700;margin-top:14px;font-size:14px;display:none;}
-.askq-error{color:#C0392B;font-weight:700;margin-top:14px;font-size:14px;display:none;}
-@media (max-width:600px){.askq-fab{bottom:16px;right:16px;padding:12px 16px;font-size:13px;}.askq-fab span{display:none;}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#111,#eef5f1);--soft:light-dark(#555,#a9c2b6);--green:#00a86b;--gdeep:light-dark(#00754a,#2fd295);--pink:light-dark(#ffd6e0,#3a1d26);--pinkink:light-dark(#5c1a2c,#ffd6e0);--line:light-dark(#e3e3e3,#1f3a2e);--panel:light-dark(#f4f7f5,#0b2119)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gdeep)}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+header{background:var(--green);color:#04140d}
+header .in{max-width:1240px;margin:auto;display:grid;gap:20px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}
+header h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 10px}
+header p{margin:0;font-size:17px;max-width:60ch}
+.draft{background:var(--pink);color:var(--pinkink);padding:16px 18px;font-size:15px}
+.draft b{display:block;font-size:16px}
+.prog{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.prog button{font:600 16px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 18px;border:2px solid #04140d;background:transparent;color:#04140d;cursor:pointer}
+.prog button[aria-pressed=true]{background:#04140d;color:#fff}
+.prog button:focus-visible,nav a:focus-visible,.pager a:focus-visible{outline:3px solid var(--pinkink);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding:32px max(4vw,16px) 64px}
+nav ol{list-style:none;margin:0;padding:0;position:sticky;top:16px}
+nav a{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);border-left:3px solid transparent;font-size:15px;line-height:1.3}
+nav a span{color:var(--soft);width:1.6em;flex:none;text-align:right}
+nav a[aria-current=page]{border-left-color:var(--green);background:var(--panel);font-weight:600}
+nav a small{margin-left:auto;color:var(--soft)}
+main h2{font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0 0 14px;font-weight:800}
+main h3{font-size:24px;line-height:1.2;margin:44px 0 12px;padding-top:20px;border-top:2px solid var(--ink)}
+main h4{font-size:19px;margin:28px 0 8px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin:0 0 24px}
+.meta div{padding:14px 16px;background:var(--panel)}.meta div+div{background:var(--pink);color:var(--pinkink)}
+.meta b{display:block;font-size:13px;font-weight:600;opacity:.8}
+main li{margin:6px 0}
+main img{display:block;max-width:100%;height:auto;margin:12px 0 18px;border:1px solid var(--line);box-shadow:0 6px 18px rgb(0 0 0 / .08);cursor:zoom-in;background:#fff}
+blockquote{margin:16px 0;padding:12px 16px;background:var(--panel);border:0;border-left:4px solid var(--green)}
+blockquote p{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;background:var(--ink);color:var(--bg);font-weight:600;padding:8px 10px}
+td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ut{display:inline-block;font-size:13px;padding:0 6px;margin-left:4px;border:1px solid currentColor;opacity:.75}
+.issue{display:inline-block;background:var(--pink);color:var(--pinkink);font-size:13px;padding:1px 7px;margin:2px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--panel);text-decoration:none;color:var(--ink);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.cards a{background:var(--bg);padding:16px;text-decoration:none;color:var(--ink);display:block}
+.cards a:hover{background:var(--panel)}
+.cards b{display:block;font-size:18px;line-height:1.25;margin:2px 0 6px}
+.cards small{color:var(--soft);font-size:13px}
+.cards .n{font-size:30px;font-weight:800;color:var(--gdeep);line-height:1}
+.locked{padding:28px;background:var(--panel);font-size:18px}
+.bars div{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;padding:4px 0;font-size:15px}
+.bars i{display:block;height:14px;background:var(--green)}
+.bars a{color:var(--ink)}
+#box{position:fixed;inset:0;background:rgb(0 0 0 / .85);display:none;align-items:center;justify-content:center;padding:16px;z-index:9;cursor:zoom-out}
+#box img{max-width:100%;max-height:100%;background:#fff}
+[hidden]{display:none!important}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px}nav ol{position:static;display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}nav li{flex:none}nav a{flex:none;border-left:0;border-bottom:3px solid transparent;white-space:nowrap}nav a[aria-current=page]{border-bottom-color:var(--green)}nav a small{display:none}header .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.bars div{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2em}}
+@media print{nav,.prog,.pager,header .draft{display:none}.wrap{display:block}section[hidden]{display:block!important}}
 </style>
-
-<button class="askq-fab" id="askqFab" type="button" aria-haspopup="dialog">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-  <span>Ask a question</span>
-</button>
-
-<div class="askq-overlay" id="askqOverlay" role="dialog" aria-modal="true" aria-labelledby="askqTitle">
-  <div class="askq-modal">
-    <h3 id="askqTitle">Ask a question</h3>
-    <p class="askq-sub">Need more information about what you're reading? Send a question to the ECMS team.</p>
-    <p class="askq-ctx" id="askqContext"></p>
-    <form id="askqForm">
-      <label for="askqMessage">Your question</label>
-      <textarea id="askqMessage" name="message" required placeholder="What would you like to know more about?"></textarea>
-      <label for="askqName">Your name (optional)</label>
-      <input type="text" id="askqName" name="name" placeholder="Jane Doe" autocomplete="name" />
-      <label for="askqEmail">Your email (optional, so we can reply)</label>
-      <input type="email" id="askqEmail" name="_replyto" placeholder="jane@agency.gov" autocomplete="email" />
-      <input type="hidden" name="page" id="askqPageField" />
-      <input type="hidden" name="section" id="askqSectionField" />
-      <input type="hidden" name="_subject" id="askqSubjectField" />
-      <div class="askq-actions">
-        <button type="button" class="askq-btn-cancel" id="askqCancel">Cancel</button>
-        <button type="submit" class="askq-btn-submit" id="askqSubmit">Send question</button>
-      </div>
-      <div class="askq-success" id="askqSuccess">&#10003; Thanks! Your question has been sent to the ECMS team.</div>
-      <div class="askq-error" id="askqErrorMsg">Something went wrong sending your question. Please try again, or email the team directly.</div>
-    </form>
-  </div>
-</div>
-
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body data-t="ECMS FCC user guide">
+<header class="band"><div class="in"><div>
+<h1>ECMS FCC user guide</h1><p>Family Child Care Networks (FCCN) release. How to do each task in the ECMS Portal and the ECMS FCC app, step by step.</p>
+<div class="prog" role="group" aria-label="Program"><button id="fccn" aria-pressed="true">FCCN</button><button id="cbobtn" aria-pressed="false">CBO</button></div>
+</div><div class="draft"><b>Review draft · 12/20/2026</b>Screens were taken in the test system with made-up data. Items marked <span class="issue">Open issue</span> are being confirmed with DOE and may change.</div></div></header>
+<div class="band" style="padding-top:0"><div class="locked" id="cbo" hidden><b>CBO: coming in a later release.</b><br>This release covers Family Child Care Networks (FCCN) only. CBO content will open here when it is added.</div></div><div class="wrap"><nav aria-label="Modules"><ol><li><a href="#overview"><span>·</span>Overview</a></li><li><a href="#m1"><span>1</span>Getting started</a></li><li><a href="#m2"><span>2</span>Setting up a vendor and its networks</a></li><li><a href="#m3"><span>3</span>Giving people access</a></li><li><a href="#m4"><span>4</span>Bringing a new provider into the network</a></li><li><a href="#m5"><span>5</span>Site staff</a></li><li><a href="#m6"><span>6</span>Contracts and seats</a></li><li><a href="#m7"><span>7</span>Calendars</a></li><li><a href="#m8"><span>8</span>Enrollments</a></li><li><a href="#m9"><span>9</span>Changes after enrollment</a></li><li><a href="#m10"><span>10</span>Attendance</a></li><li><a href="#m11"><span>11</span>Student screening</a></li><li><a href="#m12"><span>12</span>Coaching logs</a></li><li><a href="#m13"><span>13</span>Incidents</a></li><li><a href="#m14"><span>14</span>Checklists</a></li><li><a href="#m15"><span>15</span>Reports and dashboards</a></li><li><a href="#m16"><span>16</span>Administration (DOE only)</a></li></ol></nav><main><section id="overview" data-t="">
+<h2>How to use this guide</h2>
+<p>Each module covers one part of the work, from setting up a vendor to reports. Pick your module below or from the list. Steps name the exact buttons you will see, and each screenshot can be clicked to see it larger.</p>
+<blockquote><p><b>ECMS Portal</b> is used by network staff (vendor and network). <b>ECMS FCC app</b> is used by DOE staff. Each module says which one you need.</p></blockquote>
+<h3>Modules</h3><div class="cards"><a href="#m1"><span class="n">1</span><b>Getting started</b><small>Everyone</small></a><a href="#m2"><span class="n">2</span><b>Setting up a vendor and its networks</b><small>FCC Data Team (DOE)</small></a><a href="#m3"><span class="n">3</span><b>Giving people access</b><small>Vendor Admin, Network Director</small></a><a href="#m4"><span class="n">4</span><b>Bringing a new provider into the network</b><small>Network Director, Provider (applicant), FCC Operations (DOE)</small></a><a href="#m5"><span class="n">5</span><b>Site staff</b><small>Network Director, FCC Operations Team (view)</small></a><a href="#m6"><span class="n">6</span><b>Contracts and seats</b><small>FCC Data Team (DOE), Network Director, Vendor Admin (view)</small></a><a href="#m7"><span class="n">7</span><b>Calendars</b><small>Network Director, FCC Operations Team (DOE approval)</small></a><a href="#m8"><span class="n">8</span><b>Enrollments</b><small>Enrollment Manager (network), Enrollment Specialist (DOE)</small></a><a href="#m9"><span class="n">9</span><b>Changes after enrollment</b><small>Enrollment Manager (network), Enrollment Specialist (DOE)</small></a><a href="#m10"><span class="n">10</span><b>Attendance</b><small>Enrollment Manager (network)</small></a><a href="#m11"><span class="n">11</span><b>Student screening</b><small>Vendor Admin, Student Screener (add-on)</small></a><a href="#m12"><span class="n">12</span><b>Coaching logs</b><small>Education Specialist, Family Worker, Monitoring Specialist, Education Director</small></a><a href="#m13"><span class="n">13</span><b>Incidents</b><small>Network staff, FCC Operations Team</small></a><a href="#m14"><span class="n">14</span><b>Checklists</b><small>FCC Operations Team (DOE), Network Director, Vendor Admin, Checklist Viewer (add-on)</small></a><a href="#m15"><span class="n">15</span><b>Reports and dashboards</b><small>Every portal user (view), Enrollment Manager, Vendor Admin, Network Director, FCC Data Team (DOE), FCC Operations (DOE)</small></a><a href="#m16"><span class="n">16</span><b>Administration (DOE only)</b><small>FCC Data Team (DOE), ECMS system administrators</small></a></div></section><section id="m1" data-t="Getting started" hidden><h2>Module 1. Getting started</h2><div class="meta"><div><b>Who</b>Everyone <span class="ut">Both</span></div><div><b>Where</b>ECMS Portal (network staff); ECMS FCC app (DOE staff)</div></div><p><strong>Who:</strong> everyone. <strong>Why:</strong> to sign in, find your way around and know which screens are yours.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Network staff</td>
+<td>Sign in to the ECMS Portal</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Network staff</td>
+<td>Find your way around the portal</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DOE staff</td>
+<td>Sign in and open the ECMS FCC app</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Everyone</td>
+<td>Know which tasks are yours</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- You have a username from the ECMS team (network staff) or your DOE account (DOE staff).
+- Your Vendor Admin (or DOE) has given you access to the parts of the portal you need (see Module 3).</p>
+<hr />
+<h3>Part 1. Sign in to the ECMS Portal (network staff)</h3>
+<ol>
+<li>Open the ECMS Portal link you were sent.</li>
+<li>Enter your <strong>Username</strong> and <strong>Password</strong> and click <strong>Log in</strong>. If you forgot your password, click <strong>Forgot your password?</strong>.
+   <img loading="lazy" alt="Portal sign-in" src="screens/m1/01-portal-login.jpg" /></li>
+<li>DOE staff: click <strong>Are you an employee? Login here</strong> instead.</li>
+</ol>
+<h3>Part 2. Find your way around the portal</h3>
+<ol>
+<li>The home page has three shortcuts: <strong>Create an Enrollment</strong>, <strong>Take Attendance</strong> and <strong>Report an Incident</strong>. Below them is your <strong>Overview</strong> dashboard (Module 15).
+   <img loading="lazy" alt="Portal home" src="screens/m1/02-portal-home.jpg" /></li>
+<li>The top menu shows only what you have access to: for example <strong>Vendor</strong>, <strong>Sites</strong>, <strong>Enrollments</strong>, <strong>Attendance</strong> and <strong>Student Screening</strong>. Click <strong>More</strong> for the rest, such as <strong>Family Childcare Applications</strong>, <strong>Contracts</strong>, <strong>CheckList</strong>, <strong>Coaching Log</strong> and <strong>Seat Management</strong>.
+   <img loading="lazy" alt="More menu" src="screens/m1/03-portal-more-menu.jpg" /></li>
+<li>Click the bell to see notices, such as a new checklist or an approved calendar. Click a notice to open it.
+   <img loading="lazy" alt="Notifications" src="screens/m1/04-portal-notifications.jpg" /></li>
+<li>Your name and organization are at the top right. Click them to log out.</li>
+</ol>
+<h3>Part 3. Sign in and open the ECMS FCC app (DOE staff)</h3>
+<ol>
+<li>Sign in with your DOE account. If you don't land in <strong>ECMS FCC</strong>, click the grid (App Launcher) at the top left and choose <strong>ECMS FCC</strong>.
+   <img loading="lazy" alt="App Launcher" src="screens/m1/06-app-launcher.jpg" /></li>
+<li>The home page lists what needs DOE action: <strong>Provider Applications – Needs DOE Action</strong>, <strong>Enrollments – Submitted, Waiting for DOE Decision</strong>, <strong>Enrollments Waiting on Network</strong> and <strong>Network Calendars to Review</strong>.
+   <img loading="lazy" alt="DOE home" src="screens/m1/05-doe-home.jpg" /></li>
+</ol>
+<h3>Part 4. Know which tasks are yours</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Where</th>
+<th>Main tasks (module)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendor Admin</td>
+<td>Portal</td>
+<td>Give staff access (3), provider homes (5), seats (6), calendars (7)</td>
+</tr>
+<tr>
+<td>Network Director</td>
+<td>Portal</td>
+<td>Providers (4–5), seats (6), calendars (7), attendance (10), checklists (14)</td>
+</tr>
+<tr>
+<td>Enrollment Manager</td>
+<td>Portal</td>
+<td>Enrollments and changes (8–9), attendance (10)</td>
+</tr>
+<tr>
+<td>Education Director / Specialist</td>
+<td>Portal</td>
+<td>Coaching logs (12), student screening if given (11)</td>
+</tr>
+<tr>
+<td>Family Worker / Monitoring Specialist</td>
+<td>Portal</td>
+<td>Their own visit logs (12)</td>
+</tr>
+<tr>
+<td>Any network staff</td>
+<td>Portal</td>
+<td>Report an incident (13), dashboards (15)</td>
+</tr>
+<tr>
+<td>FCC Data Team (DOE)</td>
+<td>ECMS FCC</td>
+<td>Vendors and networks (2), provider approval (4), calendar approval (7), reports (15)</td>
+</tr>
+<tr>
+<td>FCC Operations (DOE)</td>
+<td>ECMS FCC</td>
+<td>Contracts (6), checklists (14), reports (15)</td>
+</tr>
+<tr>
+<td>Enrollment Specialists (DOE)</td>
+<td>ECMS FCC</td>
+<td>Review enrollments (8–9)</td>
+</tr>
+<tr>
+<td>Incident Intake (DOE)</td>
+<td>ECMS FCC</td>
+<td>Follow up incidents (13)</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#overview">← Overview</a><a href="#m2">Setting up a vendor and its networks →</a></div></section><section id="m2" data-t="Setting up a vendor and its networks" hidden><h2>Module 2. Setting up a vendor and its networks</h2><div class="meta"><div><b>Who</b>FCC Data Team (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS FCC app</div></div><p><strong>Who:</strong> FCC Data Team (DOE). <strong>Why:</strong> before a network can sign up providers, enroll children or take attendance, DOE sets up the vendor (the organization), its FCC networks, and the vendor's first admin.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FCC Data Team</td>
+<td>Create the vendor</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FCC Data Team</td>
+<td>Add each FCC network</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FCC Data Team</td>
+<td>Add the Vendor Admin and give access</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- You have the vendor's legal name, tax ID, contractor number, phone, email, website and address.
+- For each network: borough, languages, curriculum and services (3-K SDY, 3-K EDY, 2-K EDFY…).
+- The Vendor Admin's name, job title, email and phone.</p>
+<hr />
+<h3>Part 1. Create the vendor</h3>
+<ol>
+<li>Click <strong>Accounts</strong>, then <strong>New Vendor</strong>.
+   <img loading="lazy" alt="Accounts" src="screens/m2/01-accounts-list.jpg" /></li>
+<li>Fill in <strong>Account Name</strong>, <strong>Vendor Tax ID</strong>, <strong>Contractor Number</strong>, <strong>Allowed Invoice Certification</strong>, <strong>Phone</strong>, <strong>Email</strong>, <strong>Website</strong> and the address (type in <strong>Address Search</strong> and pick the match). Click <strong>Save</strong>.
+   <img loading="lazy" alt="New vendor" src="screens/m2/02-new-vendor-form.jpg" /></li>
+<li>The vendor page opens with its <strong>BOE Vendor Number</strong> filled in.
+   <img loading="lazy" alt="Vendor page" src="screens/m2/03-vendor-page.jpg" /></li>
+</ol>
+<h3>Part 2. Add each FCC network</h3>
+<ol>
+<li>On the vendor page, under <strong>Networks</strong>, click <strong>New</strong>. The <strong>Vendor</strong> is already filled in.</li>
+<li>Enter <strong>Account Name</strong> (for example "… FCC Network - Queens"), <strong>Phone</strong> and <strong>Email</strong>. Leave <strong>Network Status</strong> as <strong>Active</strong>.</li>
+<li>Move the <strong>Network Boroughs</strong>, <strong>Network Languages</strong>, <strong>Curriculum</strong> and <strong>Services</strong> across to <strong>Chosen</strong>. Add the address and a short <strong>Network Bio</strong>. Click <strong>Save</strong>.
+   <img loading="lazy" alt="New network" src="screens/m2/04-new-network-form.jpg" /></li>
+<li>The network page shows its <strong>Affiliations</strong> (provider homes, Module 4) and <strong>Network Contracts</strong> (Module 6) as they are added.
+   <img loading="lazy" alt="Network page" src="screens/m2/05-network-page.jpg" /></li>
+<li>Repeat for each borough network.</li>
+</ol>
+<h3>Part 3. Add the Vendor Admin and give access</h3>
+<ol>
+<li>On the vendor page, under <strong>Contacts</strong>, click <strong>New</strong>, keep <strong>Staff</strong>, and fill in the name, <strong>General Designation</strong>, email and phone. Click <strong>Save</strong>.
+   <img loading="lazy" alt="Vendor Admin contact" src="screens/m2/06-vendor-admin-contact.jpg" /></li>
+<li>Click <strong>Manage Access</strong>. Tick <strong>Whole vendor</strong>, then the modules: <strong>Vendor Management</strong>, <strong>Site Management</strong>, <strong>Network Management (FCC)</strong> and <strong>Attendance Management</strong> (plus Budget and Invoice for CBO vendors). Click <strong>Save</strong>.
+   <img loading="lazy" alt="Manage Access" src="screens/m2/07-manage-access-vendor-admin.jpg" /></li>
+<li>Ask the ECMS support team to turn on the portal login for the vendor and the Vendor Admin. The Vendor Admin then adds the rest of the staff (Module 3).</li>
+</ol><div class="pager"><a href="#m1">← Getting started</a><a href="#m3">Giving people access →</a></div></section><section id="m3" data-t="Giving people access" hidden><h2>Module 3. Giving people access</h2><div class="meta"><div><b>Who</b>Vendor Admin <span class="ut">External</span><br>Network Director <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><strong>Who:</strong> Vendor Admin. <strong>Why:</strong> your staff need a portal login, and the right parts of the portal, for the work they do.</p>
+<p>There are three steps:
+1. Add the person as staff.
+2. Link them to a network.
+3. Choose what they can do.</p>
+<p><strong>Before you start</strong>
+- You are signed in to the ECMS Portal as your organization's Vendor Admin.
+- You have the person's name, email, phone and job title.</p>
+<hr />
+<h3>Part 1. Add a staff member</h3>
+<ol>
+<li>Click <strong>Vendor</strong> in the top menu.
+   You'll see your organization's details.
+   <img loading="lazy" alt="Vendor page" src="screens/m3/01-vendor-details.jpg" /></li>
+<li>Click the <strong>Related</strong> tab, scroll to <strong>Contacts</strong>, and click <strong>New</strong>.
+   <img loading="lazy" alt="Contacts list with the New button" src="screens/m3/02-vendor-related-contacts-new.jpg" /></li>
+<li>Leave <strong>Staff</strong> selected and click <strong>Next</strong>.
+   <img loading="lazy" alt="Choose Staff" src="screens/m3/03-new-contact-record-type.jpg" /></li>
+<li>Fill in <strong>First Name</strong>, <strong>Last Name</strong>, <strong>General Designation</strong> (the person's job), <strong>Email</strong> and <strong>Phone</strong>.
+   - The address is filled in from your organization. Change it if needed.
+   <img loading="lazy" alt="New staff form" src="screens/m3/04-new-staff-contact-form.jpg" /></li>
+<li>Click <strong>Save</strong>.
+   You'll see a message that the contact was created.</li>
+</ol>
+<blockquote>
+<p>Staff are always added on the vendor, never directly on a network.</p>
+</blockquote>
+<h3>Part 2. Link the person to a network</h3>
+<ol>
+<li>On the <strong>Vendor</strong> page, open the <strong>Related</strong> tab and click the network's name under <strong>Networks</strong>.</li>
+<li>On the network, open the <strong>Related</strong> tab and find <strong>Related Contacts</strong>. Click <strong>Add Relationship</strong>.
+   <img loading="lazy" alt="Related Contacts on the network" src="screens/m3/05-network-related-contacts.jpg" /></li>
+<li>In <strong>Contact</strong>, type the person's name and pick them from the list. Leave <strong>Active</strong> ticked.
+   <img loading="lazy" alt="Add Relationship" src="screens/m3/06-add-relationship.jpg" /></li>
+<li>Click <strong>Save</strong>.
+   The person now appears under <strong>Related Contacts</strong>.</li>
+</ol>
+<h3>Part 3. Choose what the person can do</h3>
+<ol>
+<li>Open the person's contact (from <strong>Related Contacts</strong>, or search for their name at the top).</li>
+<li>Click <strong>Manage Access</strong>.
+   <img loading="lazy" alt="Manage Access button" src="screens/m3/07-contact-manage-access-button.jpg" /></li>
+<li>Under <strong>Access</strong>, tick where they work:
+   - <strong>Whole network:</strong> all of that network's providers, including providers who join later.
+   - <strong>Whole vendor:</strong> everything in your organization. Give this only to other administrators.
+   <img loading="lazy" alt="Choose where they work" src="screens/m3/08-manage-access-scope.jpg" /></li>
+<li>Under <strong>Modules</strong>, tick what they do. Use the table below.
+   <img loading="lazy" alt="Choose modules" src="screens/m3/09-manage-access-modules.jpg" /></li>
+<li>Click <strong>Save</strong>.
+   You'll see <strong>Access saved</strong>. It takes effect within a few seconds.</li>
+</ol>
+<p>The person then signs in to the ECMS Portal with their DOE account. The portal shows only the parts you gave them.</p>
+<h4>Which modules to tick</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Tick</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network Director</td>
+<td>Network Management (FCC), Attendance Management</td>
+</tr>
+<tr>
+<td>Education Director</td>
+<td>Education Director (FCC), plus Education Specialist (FCC), Family Worker (FCC) and Monitoring Specialist (FCC) if they review those logs</td>
+</tr>
+<tr>
+<td>Enrollment Manager</td>
+<td>Enrollment Management, Attendance Management</td>
+</tr>
+<tr>
+<td>Education Specialist</td>
+<td>Education Specialist (FCC)</td>
+</tr>
+<tr>
+<td>Family Worker</td>
+<td>Family Worker (FCC)</td>
+</tr>
+<tr>
+<td>Monitoring Specialist</td>
+<td>Monitoring Specialist (FCC)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Always included</strong> for everyone: reporting an incident, reports and dashboards, your network's provider records, and student contacts.</p>
+<p>Items marked <strong>(CBO)</strong> are for center-based programs and can't be ticked for a network.</p>
+<h3>Change or remove access</h3>
+<ul>
+<li><strong>To change access:</strong> open <strong>Manage Access</strong> again, change the ticks, and click <strong>Save</strong>.</li>
+<li><strong>To remove all access</strong> (for example, when someone leaves): click <strong>Remove all access</strong>. The person can no longer sign in to the portal.</li>
+</ul><div class="pager"><a href="#m2">← Setting up a vendor and its networks</a><a href="#m4">Bringing a new provider into the network →</a></div></section><section id="m4" data-t="Bringing a new provider into the network" hidden><h2>Module 4. Bringing a new provider into the network</h2><div class="meta"><div><b>Who</b>Network Director <span class="ut">External</span><br>Provider (applicant) <span class="ut">External</span><br>FCC Operations (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), public application form (provider), ECMS FCC app (DOE)</div></div><p><strong>Who:</strong> Network Director, the provider who is applying, and DOE FCC Operations.
+<strong>Why:</strong> a family child care provider joins a network through one application. The network invites them, they apply, DOE and the network review, and DOE approves. Approval creates the provider, their network link and their site in ECMS.</p>
+<p><strong>The steps at a glance</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Who</th>
+<th>What</th>
+<th>Status afterwards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Network Director</td>
+<td>Invite the provider</td>
+<td>Invitation: Sent</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Provider</td>
+<td>Fill in and submit the application</td>
+<td>Submitted, then DOE Review</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DOE (FCC Operations)</td>
+<td>Check the application and send it to the network</td>
+<td>Network Affiliation</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Network Director</td>
+<td>Interview, upload the agreement, verify details, submit to DOE</td>
+<td>Ready for DOE Decision</td>
+</tr>
+<tr>
+<td>5</td>
+<td>DOE (FCC Operations)</td>
+<td>Enter the Site ID and approve</td>
+<td>Approved</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- Network Director: you are signed in to the ECMS Portal with <strong>Network Management (FCC)</strong> access (see Module 3).
+- DOE: you are signed in to the <strong>ECMS FCC</strong> app as FCC Operations.
+- Have the provider's name and email, and a copy of their OCFS license.</p>
+<hr />
+<h3>Part 1. Invite the provider (Network Director)</h3>
+<ol>
+<li>In the ECMS Portal, open <strong>More</strong> and choose <strong>Provider Invitations</strong>. (The menu may call it <strong>FCC Application Links</strong>.)
+   <img loading="lazy" alt="Provider Invitations list" src="screens/m4/01-invitations-list.jpg" /></li>
+<li>Click <strong>New</strong>.
+   <img loading="lazy" alt="New Provider Invitation" src="screens/m4/02-new-invitation-form.jpg" /></li>
+<li>Check that <strong>Family childcare network</strong> is your network. Fill in the provider's <strong>First Name</strong>, <strong>Last Name</strong> and <strong>Applicant Email</strong>.</li>
+<li>Check <strong>Expires On</strong>. The link stops working after this date and time.
+   <img loading="lazy" alt="Invitation filled in" src="screens/m4/03-invitation-filled.jpg" /></li>
+<li>Click <strong>Save</strong>.
+   You'll see the new invitation with its number (for example FCCL-000000073). ECMS emails the provider a link to the application.
+   <img loading="lazy" alt="Invitation created" src="screens/m4/04-invitation-created.jpg" /></li>
+</ol>
+<blockquote>
+<p>To stop an invitation before it is used, open it, choose <strong>Cancel Invitation</strong> and give a reason.</p>
+</blockquote>
+<h3>Part 2. Apply (Provider)</h3>
+<p>The provider opens the link in the email. No login is needed. The form has five steps, shown at the top.</p>
+<ol>
+<li><strong>About you:</strong> name, mobile phone, date of birth and highest education. The email comes from the invitation and can't be changed.
+   <img loading="lazy" alt="About You" src="screens/m4/06-about-you.jpg" /></li>
+<li><strong>Your program:</strong> program name, license type, OCFS license number and expiry date, ages served, hours, phone and address.
+   <img loading="lazy" alt="Your Program" src="screens/m4/07-your-program.jpg" />
+   <img loading="lazy" alt="Program address" src="screens/m4/08-program-address.jpg" /></li>
+<li><strong>Questions:</strong> answer each Yes/No question.
+   <img loading="lazy" alt="Questions" src="screens/m4/09-questions.jpg" /></li>
+<li><strong>Documents:</strong> upload the OCFS license and any education certificate (PDF or image). This step is optional but speeds up the review.
+   <img loading="lazy" alt="Documents uploaded" src="screens/m4/10-documents-uploaded.jpg" /></li>
+<li><strong>Review:</strong> check every answer. Click <strong>Back</strong> to fix anything, then <strong>Submit</strong>.
+   <img loading="lazy" alt="Review" src="screens/m4/11-review-answers.jpg" /></li>
+</ol>
+<p>You'll see a thank-you page. The invitation now shows <strong>Applied</strong>, and the application goes to DOE.
+<img loading="lazy" alt="Application submitted" src="screens/m4/12-application-submitted.jpg" /></p>
+<h3>Part 3. Check the application and send it to the network (DOE)</h3>
+<ol>
+<li>In <strong>ECMS FCC</strong>, open <strong>Provider Applications</strong>. New applications show <strong>DOE Review</strong>.
+   <img loading="lazy" alt="Applications in DOE Review" src="screens/m4/13-doe-review-list.jpg" /></li>
+<li>Open the application. Read the details, the <strong>Questionnaire</strong> tab and the <strong>Potential Previous Provider</strong> box.
+   <img loading="lazy" alt="Application in DOE Review" src="screens/m4/14-application-doe-review.jpg" /></li>
+<li>Open the <strong>Documents</strong> tab and check the license.
+   <img loading="lazy" alt="Documents tab" src="screens/m4/15-application-documents.jpg" /></li>
+<li>Click <strong>Send to Network</strong>. Tick each check only after you have done it: <strong>Health &amp; Safety Check Passed</strong>, <strong>License(s) Uploaded</strong>, <strong>Information Verified</strong>. Confirm the <strong>OCFS License Number</strong>. Click <strong>Next</strong>.
+   <img loading="lazy" alt="DOE checks" src="screens/m4/16-send-to-network-checks.jpg" /></li>
+<li>Read the summary and click <strong>Send to Network</strong>.
+   <img loading="lazy" alt="Confirm" src="screens/m4/17-send-to-network-confirm.jpg" />
+   You'll see that it was sent, and the status changes to <strong>Network Affiliation</strong>.
+   <img loading="lazy" alt="Sent" src="screens/m4/18-sent-to-network.jpg" />
+   <img loading="lazy" alt="Network Affiliation status" src="screens/m4/19-network-affiliation-status.jpg" /></li>
+</ol>
+<blockquote>
+<p>If the provider can't join, click <strong>Reject</strong> and give the reason.</p>
+</blockquote>
+<h3>Part 4. The network's part (Network Director)</h3>
+<ol>
+<li>In the ECMS Portal, open <strong>Provider Applications</strong>. Open the application with status <strong>Network Affiliation</strong>.
+   <img loading="lazy" alt="Network list" src="screens/m4/20-network-in-review-list.jpg" /></li>
+<li>The <strong>Next Step</strong> box lists what to do. The buttons at the top match the steps.
+   <img loading="lazy" alt="Next Step" src="screens/m4/21-network-application-next-step.jpg" /></li>
+</ol>
+<h4>4a. Complete the PSI interview</h4>
+<ol>
+<li>Click <strong>Complete PSI Interview</strong>.</li>
+<li>On each tab, tick what you saw and write the provider's <strong>Strengths</strong> and <strong>Areas for Growth</strong>.
+   <img loading="lazy" alt="PSI form" src="screens/m4/22-psi-form.jpg" />
+   <img loading="lazy" alt="Strengths and growth" src="screens/m4/23-psi-strengths-growth.jpg" /></li>
+<li>On <strong>Safety &amp; Supervision</strong>, answer each question.
+   <img loading="lazy" alt="Safety &amp; Supervision" src="screens/m4/24-psi-safety.jpg" /></li>
+<li>On <strong>Family Child Care Information</strong>, pick the interviewer and date and fill in the provider details. <strong>Title/Role</strong> holds up to 20 characters.
+   <img loading="lazy" alt="FCC Information" src="screens/m4/25-psi-fcc-information.jpg" /></li>
+<li>Click <strong>Submit</strong>. <strong>PSI Completed</strong> is ticked.
+   <img loading="lazy" alt="PSI saved" src="screens/m4/26-psi-saved.jpg" /></li>
+</ol>
+<h4>4b. Upload the signed affiliation agreement</h4>
+<ol>
+<li>Open the <strong>Documents</strong> tab and click <strong>Upload Document</strong>.</li>
+<li>Enter a <strong>Title</strong>, choose <strong>Signed Affiliation Agreement (Network Director)</strong> as the type, pick the file and click <strong>Next</strong>, then <strong>Finish</strong>.
+   <img loading="lazy" alt="Choose the document type" src="screens/m4/27-upload-agreement-type.jpg" />
+   <img loading="lazy" alt="Agreement uploaded" src="screens/m4/28-agreement-uploaded.jpg" /></li>
+</ol>
+<blockquote>
+<p>The <strong>Next Step</strong> box may still say the agreement is "Not done yet". Check the <strong>Documents</strong> tab instead.</p>
+</blockquote>
+<h4>4c. Verify the program details</h4>
+<ol>
+<li>Click <strong>Verify Program Details</strong>.</li>
+<li>Check the provider and program details. Fix anything that is wrong.
+   <img loading="lazy" alt="Provider details" src="screens/m4/29-verify-details-provider.jpg" /></li>
+<li>Enter the number of seats for each seat type.
+   <img loading="lazy" alt="Seats" src="screens/m4/30-verify-details-seats.jpg" /></li>
+<li>Check the meals, languages and special needs. Click <strong>Confirm and Save</strong>.
+   <img loading="lazy" alt="Meals and languages" src="screens/m4/31-verify-details-meals-languages.jpg" />
+   <strong>Network Verified</strong> is ticked, and the seats appear on the <strong>Related</strong> tab.
+   <img loading="lazy" alt="Verified" src="screens/m4/32-verify-details-done.jpg" /></li>
+</ol>
+<h4>4d. Submit to DOE</h4>
+<ol>
+<li>Click <strong>Submit to DOE</strong>, then confirm.
+   <img loading="lazy" alt="Submit to DOE" src="screens/m4/33-submit-to-doe.jpg" /></li>
+<li>The status changes to <strong>Ready for DOE Decision</strong>.
+   <img loading="lazy" alt="Submitted" src="screens/m4/34-submitted-to-doe.jpg" /></li>
+</ol>
+<blockquote>
+<p><strong>Submit to DOE</strong> only works after 4a, 4b and 4c are done.</p>
+</blockquote>
+<h3>Part 5. Approve (DOE)</h3>
+<ol>
+<li>Open the application. Its status is <strong>Ready for DOE Decision</strong>, with <strong>PSI Completed</strong>, <strong>Network Verified</strong> and <strong>Affiliation Agreement Signed</strong> ticked.
+   <img loading="lazy" alt="Ready for DOE Decision" src="screens/m4/35-ready-for-doe-decision.jpg" /></li>
+<li>Click <strong>Approve</strong>. Read what will happen.
+   <img loading="lazy" alt="Approve" src="screens/m4/36-approve-intro.jpg" /></li>
+<li>Tick any checklist item that is still open (for example <strong>Education Requirements Met</strong>).</li>
+<li>Enter the <strong>DECE Site ID</strong>: the 4-letter LCGMS location code. It starts with the borough letter (X Bronx, K Brooklyn, Q Queens, M Manhattan, R Staten Island). <strong>ACCIS ID</strong> and <strong>MySchools ID</strong> are optional; you can add them later on the site.
+   <img loading="lazy" alt="Site ID" src="screens/m4/37-approve-site-id.jpg" /></li>
+<li>Click <strong>Next: check LCGMS</strong>. ECMS looks the code up in LCGMS.
+   - If LCGMS doesn't know the code, you'll see a message and nothing is saved. Click <strong>Previous</strong> and fix the code.
+     <img loading="lazy" alt="Not found" src="screens/m4/38-lcgms-not-found.jpg" />
+   - If the code is found, you'll see the LCGMS name, status and address next to the application's.
+     <img loading="lazy" alt="Found" src="screens/m4/39-lcgms-found-confirm.jpg" /></li>
+<li>If the zip codes don't match, you'll see a red warning. Approve only if you know why (for example, the provider moved).</li>
+<li>Tick <strong>This is the right site for this provider</strong> and click <strong>Approve</strong>.
+   <img loading="lazy" alt="Approved" src="screens/m4/40-approved.jpg" /></li>
+<li>Click <strong>Finish</strong> and refresh the page. The status is <strong>Approved</strong>.
+   <img loading="lazy" alt="Application approved" src="screens/m4/41-application-approved.jpg" /></li>
+</ol>
+<p><strong>What ECMS creates</strong>
+- The <strong>provider</strong> (an account of type Family Childcare Provider) with the license, phone and email from the application.
+- The <strong>affiliation</strong> that links the provider to the network.
+- The <strong>FCC site</strong>, named after the Site ID.
+- The <strong>seats</strong> the network entered.</p>
+<p><img loading="lazy" alt="Provider account" src="screens/m4/42-provider-account.jpg" /></p>
+<blockquote>
+<p><strong>Other choices at this step:</strong> <strong>Send Back to Network</strong> (say what to fix; the network makes the fix and submits again) or <strong>Reject</strong> (give the reason).</p>
+</blockquote><div class="pager"><a href="#m3">← Giving people access</a><a href="#m5">Site staff →</a></div></section><section id="m5" data-t="Site staff" hidden><h2>Module 5. Site staff</h2><div class="meta"><div><b>Who</b>Network Director <span class="ut">External</span><br>FCC Operations Team (view) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><strong>Who:</strong> the Network Director keeps the staff list for each provider home.
+<strong>Why:</strong> DOE needs to know who works at each home, their role, hours and qualifications.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Network Director</td>
+<td>Open the provider home</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Network Director</td>
+<td>Add a staff member (for example an assistant)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network Director</td>
+<td>Mark someone who no longer works there</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- The provider has been approved (Module 4). Their home appears under <strong>Sites</strong>.</p>
+<hr />
+<h3>Part 1. Open the provider home (Network Director)</h3>
+<ol>
+<li>Click <strong>Sites</strong> in the top menu. You'll see the homes of the providers in your network only.
+   <img loading="lazy" alt="Sites list" src="screens/m5/01-sites-list.jpg" /></li>
+<li>Click the <strong>Site ID</strong> of the home, then open the <strong>Related</strong> tab.
+   The provider is already listed under <strong>Site Staff</strong> as the Site Contact (On-Site Provider).
+   <img loading="lazy" alt="Related tab" src="screens/m5/03-site-related.jpg" /></li>
+</ol>
+<h3>Part 2. Add a staff member (Network Director)</h3>
+<ol>
+<li>On the home, open <strong>Related</strong>. Next to <strong>Site Staff</strong>, open the menu (▾) and click <strong>New</strong>.
+   <img loading="lazy" alt="New site staff" src="screens/m5/06-new-site-staff.jpg" /></li>
+<li>In <strong>Vendor Employee</strong>, search for the person.
+   - If they aren't in ECMS yet, click <strong>New Contact</strong>, keep <strong>Staff</strong> selected and click <strong>Next</strong>.
+     <img loading="lazy" alt="Choose Staff" src="screens/m5/07-new-contact-type.jpg" />
+   - Fill in the name, <strong>Account Name</strong> (the provider's program), <strong>General Designation</strong>, <strong>Email</strong>, <strong>Phone</strong>, address, gender and languages. Click <strong>Save</strong>.
+     <img loading="lazy" alt="New contact" src="screens/m5/08-new-contact-details.jpg" />
+   You'll see <strong>Contact was created.</strong> The person is filled in for you.
+   <img loading="lazy" alt="Contact created" src="screens/m5/09-contact-created.jpg" /></li>
+<li>Enter the <strong>Date of Birth</strong>. Leave <strong>Active</strong> ticked.</li>
+<li>Under <strong>Role at this site</strong>, choose the <strong>Staff Type</strong> (for an assistant: <strong>Instructional Staff</strong>), the <strong>Designation at Site</strong> and the <strong>Teacher Type</strong>. Type the <strong>Position</strong>, for example "FCC Assistant".</li>
+<li>Under <strong>Hours and pay</strong>, enter the hours per week and the annual salary. Enter the hire dates for the classrooms the person works in.</li>
+<li>Under <strong>Education and certification</strong>, move the person's degrees and certificates to <strong>Chosen</strong>.
+   <img loading="lazy" alt="Hours and education" src="screens/m5/10-staff-hours-education.jpg" /></li>
+<li>Fill in experience and CDA hours. If the person isn't certified, enter the <strong>Study Plan</strong> start and end dates.
+   <img loading="lazy" alt="CDA and study plan" src="screens/m5/11-staff-cda-study-plan.jpg" /></li>
+<li>Click <strong>Save</strong>.
+   You'll see <strong>Site Staff "…" was created</strong>, and the person appears under <strong>Site Staff</strong>.
+   <img loading="lazy" alt="Staff added" src="screens/m5/12-staff-added.jpg" /></li>
+</ol>
+<h3>Part 3. Mark someone who no longer works there (Network Director)</h3>
+<ol>
+<li>Under <strong>Site Staff</strong>, open the person's record and click <strong>Edit</strong>.</li>
+<li>Untick <strong>Active</strong> and click <strong>Save</strong>. The person stays on the list as inactive.</li>
+</ol><div class="pager"><a href="#m4">← Bringing a new provider into the network</a><a href="#m6">Contracts and seats →</a></div></section><section id="m6" data-t="Contracts and seats" hidden><h2>Module 6. Contracts and seats</h2><div class="meta"><div><b>Who</b>FCC Data Team (DOE) <span class="ut">Internal</span><br>Network Director <span class="ut">External</span><br>Vendor Admin (view) <span class="ut">External</span></div><div><b>Where</b>ECMS FCC app (DOE), ECMS Portal (network and vendor)</div></div><p><strong>Who:</strong> DOE's FCC Data Team sets up the contract. The Network Director shares the seats among providers.
+<strong>Why:</strong> a network's contract says how many seats of each type DOE pays for each school year. The network gives those seats to its providers, so every seat can be filled by a child.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FCC Data Team</td>
+<td>Add the network's contract</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FCC Data Team</td>
+<td>Add the school year and its seats</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Vendor Admin</td>
+<td>Check the contract in the portal</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Network Director</td>
+<td>Give seats to providers</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Network Director</td>
+<td>Move or take back seats</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- The network exists and has at least one approved provider (Modules 2 and 4).
+- DOE: you are signed in to the <strong>ECMS FCC</strong> app as FCC Data Team.
+- Network: you are signed in to the ECMS Portal.</p>
+<hr />
+<h3>Part 1. Add the network's contract (FCC Data Team)</h3>
+<ol>
+<li>Open the network: <strong>Accounts</strong>, then the network's name.</li>
+<li>On <strong>Related</strong>, find <strong>Network Contracts</strong> and click <strong>New</strong>.
+   <img loading="lazy" alt="Network Contracts" src="screens/m6/01-network-contracts-new.jpg" /></li>
+<li>The name, <strong>Contract Type</strong> (FCCN Contract), <strong>Vendor</strong> and <strong>Network</strong> are filled in for you. Fill in:
+   - <strong>Status</strong>: <strong>Active</strong>
+   - <strong>RFP Number</strong>
+   - <strong>Contract Start Date</strong> and <strong>Contract End Date</strong>
+   - <strong>Contract Amount</strong>: the total for the whole contract
+   <img loading="lazy" alt="New contract" src="screens/m6/02-new-contract-filled.jpg" /></li>
+<li>Click <strong>Save</strong>.
+   You'll see <strong>Contract "…" was created</strong>, and it appears under <strong>Network Contracts</strong>.
+   <img loading="lazy" alt="Contract created" src="screens/m6/03-contract-created.jpg" /></li>
+</ol>
+<h3>Part 2. Add the school year and its seats (FCC Data Team)</h3>
+<ol>
+<li>Click the contract's name to open it.</li>
+<li>Under <strong>Contract Periods</strong>, click <strong>New</strong>.
+   <img loading="lazy" alt="Contract Periods" src="screens/m6/04-contract-periods.jpg" /></li>
+<li>Check <strong>Period Start Date</strong> and <strong>Period End Date</strong> (one school year, July 1 to June 30). Enter the <strong>Period Budget Total</strong> for the year.</li>
+<li>Under <strong>Contract Seats</strong>, for each seat type the network is paid for, enter the <strong>Quantity</strong> (number of seats) and <strong>Cost Per Child</strong>. Check <strong>Hours</strong> and <strong>Days</strong>. Leave the other seat types blank.
+   You'll see each row's <strong>Total Funding</strong> and the overall <strong>Total</strong>.
+   <img loading="lazy" alt="Period and seats" src="screens/m6/05-new-period-seats.jpg" /></li>
+<li>Click <strong>Save</strong>.
+   The period appears under <strong>Contract Periods</strong>.</li>
+</ol>
+<blockquote>
+<p>To change the seats later, click the period ID. The same window opens.</p>
+</blockquote>
+<h3>Part 3. Check the contract in the portal (Vendor Admin)</h3>
+<ol>
+<li>Click <strong>More</strong>, then <strong>Contracts</strong>.
+   <img loading="lazy" alt="Contracts list" src="screens/m6/13-vendor-contracts-list.jpg" /></li>
+<li>Click the contract's name. <strong>Details</strong> shows the type, dates and amount.
+   <img loading="lazy" alt="Contract details" src="screens/m6/14-vendor-contract-details.jpg" /></li>
+<li>Open <strong>Related</strong> to see the school years (<strong>Contract Periods</strong>).
+   <img loading="lazy" alt="Contract periods" src="screens/m6/15-vendor-contract-periods.jpg" /></li>
+</ol>
+<h3>Part 4. Give seats to providers (Network Director)</h3>
+<ol>
+<li>Click <strong>More</strong>, then <strong>Seat Management</strong>.
+   <img loading="lazy" alt="More menu" src="screens/m6/06-more-seat-management.jpg" /></li>
+<li>Check the <strong>Network</strong> and <strong>School year</strong>.
+   You'll see your contracted seats, how many are given to providers, and how many are not given to anyone yet. Each provider has one row.
+   <img loading="lazy" alt="Seat Management" src="screens/m6/07-seat-management.jpg" /></li>
+<li>On the provider's row, click <strong>Give seats</strong> (or click the box for one seat type).</li>
+<li>Choose the <strong>Seat type</strong>. Leave <strong>Take seats from</strong> as <strong>Seats not given to anyone</strong>. Check <strong>Give them to</strong>. Enter <strong>How many</strong> and a <strong>Reason</strong>.
+   You'll see a line that says what will happen, for example "Saving moves 3 3K-SDY seats…".
+   <img loading="lazy" alt="Give seats" src="screens/m6/08-give-seats-filled.jpg" /></li>
+<li>Click <strong>Save</strong>.
+   You'll see "Moved … seats …", and the provider's box shows <strong>children enrolled of seats given</strong>, for example <strong>0 of 3</strong>.
+   <img loading="lazy" alt="Seats given" src="screens/m6/09-seats-given.jpg" /></li>
+</ol>
+<blockquote>
+<p>You can't give more seats than are free. ECMS shows, for example, "Only 12 3K-EDY seats are not given to anyone."
+<img loading="lazy" alt="Too many" src="screens/m6/10-too-many-blocked.jpg" /></p>
+</blockquote>
+<h3>Part 5. Move or take back seats (Network Director)</h3>
+<ol>
+<li>Click the provider's box for the seat type.</li>
+<li>In <strong>Take seats from</strong>, choose the provider. In <strong>Give them to</strong>, choose another provider, or <strong>Seats not given to anyone</strong> to take them back.</li>
+<li>Enter <strong>How many</strong> and a <strong>Reason</strong>, then click <strong>Save</strong>.
+   <img loading="lazy" alt="Take back" src="screens/m6/11-take-back-filled.jpg" /></li>
+<li>Scroll to <strong>History</strong>. Every seat given, moved or taken back is listed, with who did it, when and why.
+   <img loading="lazy" alt="History" src="screens/m6/12-history.jpg" /></li>
+</ol>
+<blockquote>
+<p>A provider must keep at least as many seats as it has children enrolled. ECMS stops you from taking back seats that children are using.</p>
+</blockquote>
+<p><strong>Box colors:</strong> green = full, yellow = some empty, red = mostly empty, purple = more children than seats.</p><div class="pager"><a href="#m5">← Site staff</a><a href="#m7">Calendars →</a></div></section><section id="m7" data-t="Calendars" hidden><h2>Module 7. Calendars</h2><div class="meta"><div><b>Who</b>Network Director <span class="ut">External</span><br>FCC Operations Team (DOE approval) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><strong>Who:</strong> the Network Director builds the calendar. DOE reviews and approves it.
+<strong>Why:</strong> the calendar says which days each provider serves children. Attendance and payments follow it. Each network has one approved calendar per school year, and all its providers use it unless DOE approves one of their own.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Network Director</td>
+<td>Create the network calendar</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Network Director</td>
+<td>Mark the days</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network Director</td>
+<td>Check the rules and submit</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DOE FCC Operations Team</td>
+<td>Approve or reject</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Day types</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Day type</th>
+<th>Counts for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>Service Day</td>
+<td>SDY and EDY/EDFY children</td>
+</tr>
+<tr>
+<td>SH</td>
+<td>SDY Half Day</td>
+<td>SDY (at most 2 a year)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>EDY-only Service Day</td>
+<td>EDY/EDFY children only (summer, school recesses)</td>
+</tr>
+<tr>
+<td>PL</td>
+<td>Professional Learning</td>
+<td>Staff training, no children</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Clerical Day</td>
+<td>Office day, no children</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Holiday</td>
+<td>Closed (paid holiday)</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Non-Service Day</td>
+<td>Closed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- The network has a contract for the school year (Module 6).
+- Have your list of holidays, training days and recess weeks ready.</p>
+<hr />
+<h3>Part 1. Create the network calendar (Network Director)</h3>
+<ol>
+<li>Open your network (click <strong>Vendor</strong>, then your network), then open <strong>Related</strong>.</li>
+<li>Under <strong>Calendars</strong>, click <strong>New</strong>. Keep <strong>Network</strong> selected and click <strong>Next</strong>.
+   <img loading="lazy" alt="Calendar type" src="screens/m7/02-new-calendar-type.jpg" /></li>
+<li>Enter a <strong>Calendar Name</strong>, for example "Queens Network Calendar 2026-27". Check the <strong>Fiscal Year</strong> (2027 = July 2026 to June 2027).
+   <img loading="lazy" alt="Name" src="screens/m7/03-new-calendar-name.jpg" /></li>
+<li>Click <strong>Save</strong>, then click the calendar's name to open it.
+   You'll see the school year, month by month, with no days set.
+   <img loading="lazy" alt="Empty calendar" src="screens/m7/04-empty-calendar.jpg" /></li>
+</ol>
+<h3>Part 2. Mark the days (Network Director)</h3>
+<ol>
+<li>Click <strong>Select empty days</strong>. All weekdays are selected.</li>
+<li>In the bar at the bottom, click <strong>Service Day</strong>. Every weekday is now <strong>P</strong>.
+   <img loading="lazy" alt="Set all days" src="screens/m7/05-select-empty-days.jpg" /></li>
+<li>Select the days that are only for extended-day children (summer, recess weeks): click each day, drag across days, or click a month's name for the whole month. Then click <strong>EDY-only Service Day</strong>.</li>
+<li>Select your training days and click <strong>Professional Learning</strong>.</li>
+<li>For each holiday, click the day, type its name in <strong>Holiday name</strong>, and click <strong>Holiday</strong>.
+   <img loading="lazy" alt="Filled months" src="screens/m7/08-filled-months.jpg" /></li>
+</ol>
+<blockquote>
+<p>To start from a calendar DOE has already shared with you, click <strong>Copy from…</strong>. Only empty weekdays are filled.</p>
+</blockquote>
+<h3>Part 3. Check the rules and submit (Network Director)</h3>
+<ol>
+<li>Scroll to <strong>Calendar rules</strong>. Each rule shows a green tick or a red sign, with your count. For example:
+   - SDY: exactly 176 service days from September to June, at least 4 training days, at most 2 half days.
+   - EDY/EDFY: at least 238 service days, at most 11 holidays, at most 12 training plus clerical days.
+   <img loading="lazy" alt="Rules" src="screens/m7/06-rules-broken.jpg" /></li>
+<li>Fix any red rule. The <strong>Summary</strong> shows how many days of each type you have.</li>
+<li>Click <strong>Submit for Approval</strong>, then <strong>Submit</strong>.
+   If a rule is still red, ECMS lists what to fix and won't submit.
+   <img loading="lazy" alt="Submit blocked" src="screens/m7/07-submit-blocked.jpg" />
+   <img loading="lazy" alt="Submit" src="screens/m7/09-submit-confirm.jpg" /></li>
+<li>You'll see <strong>Calendar submitted for review</strong>. The days are locked while DOE reviews them. To change something, click <strong>Recall</strong>.
+   <img loading="lazy" alt="Submitted" src="screens/m7/10-submitted.jpg" /></li>
+</ol>
+<h3>Part 4. Approve or reject (DOE FCC Operations Team)</h3>
+<ol>
+<li>In <strong>ECMS FCC</strong>, open <strong>Calendars</strong> and click the calendar.</li>
+<li>Review the months on <strong>Service Days</strong>. Click <strong>Approve</strong> or <strong>Reject</strong>.
+   <img loading="lazy" alt="Approve buttons" src="screens/m7/11-doe-approve-buttons.jpg" /></li>
+<li>Add a comment (needed if you reject), then confirm.
+   <img loading="lazy" alt="Comment" src="screens/m7/12-approve-comment.jpg" /></li>
+<li>You'll see <strong>Calendar approved</strong>. The status is <strong>Approved</strong> and the comment shows as <strong>Review Comments</strong>. It replaces any earlier approved calendar for the same year.
+   <img loading="lazy" alt="Approved" src="screens/m7/13-approved.jpg" /></li>
+</ol>
+<p>Each provider home's <strong>Calendar</strong> tab shows the approved calendar it uses.
+<img loading="lazy" alt="Site calendar tab" src="screens/m7/01-site-no-calendar.jpg" /></p><div class="pager"><a href="#m6">← Contracts and seats</a><a href="#m8">Enrollments →</a></div></section><section id="m8" data-t="Enrollments" hidden><h2>Module 8. Enrollments</h2><div class="meta"><div><b>Who</b>Enrollment Manager (network) <span class="ut">External</span><br>Enrollment Specialist (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><strong>Who:</strong> the network's Enrollment Manager enrolls the child. DOE's Enrollment Specialist reviews and approves.
+<strong>Why:</strong> a child can only attend, and the provider can only be paid, once the child has an approved enrollment at a provider home. Approval also registers the child in OASIS (and in ACCIS for extended-day seats).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Enrollment Manager</td>
+<td>Enter the child, family and placement</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enrollment Manager</td>
+<td>Upload documents and submit</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Enrollment Specialist (DOE)</td>
+<td>Review: ask for changes, reject or approve</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Enrollment Manager</td>
+<td>Fix and resubmit (when DOE asks)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Enrollment Specialist (DOE)</td>
+<td>Fix an OASIS problem</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Enrollment statuses</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>Who acts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft</td>
+<td>Started, not sent to DOE</td>
+<td>Network</td>
+</tr>
+<tr>
+<td>Waiting for 2nd Birthday</td>
+<td>2-K child who isn't 2 yet</td>
+<td>Network</td>
+</tr>
+<tr>
+<td>DOE Review</td>
+<td>Sent to DOE</td>
+<td>DOE</td>
+</tr>
+<tr>
+<td>Needs Changes</td>
+<td>DOE asked the network to fix something</td>
+<td>Network</td>
+</tr>
+<tr>
+<td>Approved - Registering</td>
+<td>Approved; being registered in OASIS/ACCIS</td>
+<td>DOE (only if a red card shows)</td>
+</tr>
+<tr>
+<td>Enrolled</td>
+<td>Registered and attending</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Discharged</td>
+<td>Left the program (Module 9)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Rejected</td>
+<td>DOE said no (final)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- The provider home is approved and has seats for the program (Modules 4–6).
+- Have the child's registration packet (PDF) ready, and the family's ACCIS case and child numbers for extended-day (EDY) seats.</p>
+<hr />
+<h3>Part 1. Enter the child, family and placement (Enrollment Manager)</h3>
+<ol>
+<li>Click <strong>Enrollments</strong>, then <strong>Create New Enrollment</strong>.
+   <img loading="lazy" alt="Enrollments" src="screens/m8/01-enrollments-list.jpg" /></li>
+<li><strong>Step 1 – Add a child:</strong> enter <strong>First Name</strong>, <strong>Last Name</strong>, <strong>Birthdate</strong> and <strong>Gender</strong>. Click <strong>Next</strong>.
+   <img loading="lazy" alt="Step 1" src="screens/m8/02-step1-child.jpg" /></li>
+<li><strong>Step 2 – Child details:</strong> click into <strong>Place of birth</strong>, type the first letters (for example "NEW Y") and pick from the list. Choose <strong>Hispanic</strong>, <strong>Race</strong>, <strong>Borough</strong>, <strong>District</strong>, and enter the child's home address. Click <strong>Next</strong>.
+   <img loading="lazy" alt="Step 2" src="screens/m8/03-step2-details.jpg" /></li>
+<li><strong>Step 3 – Parent / guardian:</strong> search for the parent. If they're new, click <strong>Next</strong> and fill in name, mobile, other phone, email, relationship, authorization, languages and borough. The mailing address copies from the child's. Click <strong>Next</strong>.
+   <img loading="lazy" alt="Parent search" src="screens/m8/04-step3-parent-lookup.jpg" />
+   <img loading="lazy" alt="Parent address" src="screens/m8/05-step3-parent-address.jpg" /></li>
+<li><strong>Step 4 – Site:</strong> search for the provider home's site ID and pick it. Click <strong>Next</strong>.
+   <img loading="lazy" alt="Pick site" src="screens/m8/06-pick-site.jpg" /></li>
+<li><strong>Placement:</strong> choose <strong>Program and Seat Type</strong>. You'll see how many places are left. Tick <strong>Special Ed Services</strong> if needed and enter the <strong>First Day of Attendance</strong>.
+   If the child is the wrong age for the program, you'll see a message and can't continue.
+   <img loading="lazy" alt="Placement" src="screens/m8/08-placement-3k-edy.jpg" />
+   <img loading="lazy" alt="Age check" src="screens/m8/07-age-check-blocked.jpg" /></li>
+<li>Click <strong>Next</strong>. You'll see <strong>Enrollment saved as a Draft</strong>. Click <strong>Finish</strong>, then open the enrollment from <strong>Enrollments</strong>.
+   <img loading="lazy" alt="Draft saved" src="screens/m8/09-draft-saved.jpg" />
+   <img loading="lazy" alt="Draft record" src="screens/m8/10-draft-record.jpg" /></li>
+</ol>
+<h3>Part 2. Upload documents and submit (Enrollment Manager)</h3>
+<ol>
+<li>Click <strong>Upload Document</strong>. Enter a <strong>Title</strong>, choose <strong>Registration Packet</strong> and click <strong>Next</strong>.
+   <img loading="lazy" alt="Upload type" src="screens/m8/12-upload-type.jpg" /></li>
+<li>Click <strong>Upload Files</strong>, choose the PDF, click <strong>Done</strong>, then <strong>Next</strong> and <strong>Finish</strong>. The file shows on the <strong>Documents</strong> tab.
+   <img loading="lazy" alt="Uploaded" src="screens/m8/13-upload-done.jpg" /></li>
+<li>Click <strong>Submit Enrollment</strong>, then <strong>Submit</strong>.
+   Without a registration packet you'll see "A Registration Packet Document must be uploaded…".
+   <img loading="lazy" alt="No packet" src="screens/m8/11-submit-blocked-no-packet.jpg" /></li>
+<li><strong>EDY seats only:</strong> enter the family's <strong>ACCIS Case Number</strong> (8 digits) and <strong>Child Number</strong>, then click <strong>Next</strong>.
+   You'll see "ACCIS eligibility verified", or a message saying the child isn't eligible.
+   <img loading="lazy" alt="ACCIS entry" src="screens/m8/14-accis-entry.jpg" />
+   <img loading="lazy" alt="Not eligible" src="screens/m8/15-accis-not-found.jpg" />
+   <img loading="lazy" alt="Verified" src="screens/m8/16-accis-verified.jpg" /></li>
+<li>You'll see <strong>Enrollment Submitted</strong>. The status is <strong>DOE Review</strong> and the enrollment can no longer be edited.
+   <img loading="lazy" alt="Submitted" src="screens/m8/17-submitted.jpg" />
+   <img loading="lazy" alt="SDY submitted" src="screens/m8/30-sdy-submitted-no-accis.jpg" /></li>
+</ol>
+<p>You can submit only on or after the child's first day of attendance.</p>
+<h3>Part 3. Review the enrollment (Enrollment Specialist, DOE)</h3>
+<ol>
+<li>Open the enrollment from <strong>Enrollments</strong>. Check the child, family, placement and <strong>Documents</strong>.
+   You'll see <strong>Approve</strong>, <strong>Request Changes</strong>, <strong>Reject</strong> and <strong>Upload Document</strong>.
+   <img loading="lazy" alt="DOE review" src="screens/m8/18-doe-review-buttons.jpg" /></li>
+<li><strong>To ask for changes:</strong> click <strong>Request Changes</strong>, tick what needs fixing, write a message to the network and click <strong>Next</strong>.
+   The status becomes <strong>Needs Changes</strong> and the network gets a notice.
+   <img loading="lazy" alt="Request changes" src="screens/m8/19-request-changes-form.jpg" />
+   <img loading="lazy" alt="Sent" src="screens/m8/20-request-changes-sent.jpg" /></li>
+<li><strong>To reject:</strong> click <strong>Reject</strong> and give the reason. This is final; the network must start a new enrollment.</li>
+<li><strong>To approve:</strong> click <strong>Approve</strong>. Read the summary and the checks, then click <strong>Approve</strong>.
+   <img loading="lazy" alt="Approve checks" src="screens/m8/25-approve-checks.jpg" /></li>
+<li>The status becomes <strong>Approved - Registering</strong>. ECMS registers the child in OASIS, and in ACCIS for EDY seats.
+   <img loading="lazy" alt="Approved" src="screens/m8/26-approved-registering.jpg" /></li>
+</ol>
+<h3>Part 4. Fix and resubmit (Enrollment Manager)</h3>
+<ol>
+<li>Click the bell. You'll see "Additional Information Requested" for the enrollment. Open it.
+   <img loading="lazy" alt="Bell" src="screens/m8/21-bell-notice.jpg" /></li>
+<li>Read DOE's message in the orange <strong>DOE asked for changes</strong> card.
+   <img loading="lazy" alt="Needs changes" src="screens/m8/22-needs-changes-card.jpg" /></li>
+<li>Make the fix (for example <strong>Upload Document</strong> → <strong>Proof of Birth</strong>), then click <strong>Submit Enrollment</strong> again. For EDY, enter the ACCIS numbers again.
+   <img loading="lazy" alt="Resubmitted" src="screens/m8/23-resubmitted.jpg" /></li>
+<li>DOE sees the enrollment back in <strong>DOE Review</strong>, marked as sent back by the network.
+   <img loading="lazy" alt="DOE sees resubmit" src="screens/m8/24-doe-sees-resubmit.jpg" /></li>
+</ol>
+<h3>Part 5. Fix an OASIS problem (Enrollment Specialist, DOE)</h3>
+<ol>
+<li>If OASIS refuses the child, a red <strong>Not registered in OASIS yet</strong> card lists what to fix (for example the address).
+   <img loading="lazy" alt="OASIS card" src="screens/m8/27-oasis-red-card.jpg" /></li>
+<li>Fix the item on the child's or parent's record.</li>
+<li>Click <strong>Retry OASIS</strong>, then <strong>Next</strong>. When OASIS accepts, the card goes away and the child gets an OSIS number.
+   <img loading="lazy" alt="Retry OASIS" src="screens/m8/28-retry-oasis.jpg" /></li>
+</ol><div class="pager"><a href="#m7">← Calendars</a><a href="#m9">Changes after enrollment →</a></div></section><section id="m9" data-t="Changes after enrollment" hidden><h2>Module 9. Changes after enrollment</h2><div class="meta"><div><b>Who</b>Enrollment Manager (network) <span class="ut">External</span><br>Enrollment Specialist (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><strong>Who:</strong> the network's Enrollment Manager asks for the change. DOE's Enrollment Specialist approves or rejects it.
+<strong>Why:</strong> once DOE approves an enrollment, the network can't edit it. To move a child to another seat type, or to end the enrollment when the child leaves, the network sends a change request to DOE.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Enrollment Manager</td>
+<td>Change the seat type</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enrollment Manager</td>
+<td>Discharge a child</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Enrollment Specialist (DOE)</td>
+<td>Approve or reject the request</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- The enrollment is approved (Module 8).
+- For a change to EDY: have the family's ACCIS case and child numbers.
+- For a discharge: have the parent's signed letter of release (PDF) and the child's last day.</p>
+<hr />
+<h3>Part 1. Change the seat type (Enrollment Manager)</h3>
+<ol>
+<li>Open the child's enrollment and click <strong>Request Change</strong>.
+   <img loading="lazy" alt="Request Change" src="screens/m9/01-request-change-button.jpg" /></li>
+<li>Choose <strong>Change Seat Type</strong> and click <strong>Next</strong>.
+   <img loading="lazy" alt="Type of change" src="screens/m9/02-change-type.jpg" /></li>
+<li>Choose the <strong>New Seat Type</strong> and click <strong>Next</strong>.
+   If you pick the seat type the child already has, you'll see <strong>No Change Detected</strong>.
+   <img loading="lazy" alt="New seat type" src="screens/m9/03-new-seat-type.jpg" />
+   <img loading="lazy" alt="No change" src="screens/m9/04-no-change-detected.jpg" /></li>
+<li><strong>Changing to EDY:</strong> enter the <strong>ACCIS Case Number</strong> and <strong>ACCIS Child Number</strong>, then click <strong>Check eligibility</strong>.
+   <img loading="lazy" alt="ACCIS check" src="screens/m9/05-accis-check.jpg" /></li>
+<li>Enter the <strong>Effective Date</strong> (when the new seat starts) and a comment, then click <strong>Submit</strong>.
+   The date must be on or after the first day of attendance and after the last certified attendance month.
+   <img loading="lazy" alt="Date too early" src="screens/m9/06-date-before-first-day.jpg" /></li>
+<li>You'll see <strong>Request Submitted</strong>. Click <strong>Finish</strong>.
+   <img loading="lazy" alt="Submitted" src="screens/m9/07-request-submitted.jpg" /></li>
+<li>The enrollment shows a blue <strong>Change request sent to DOE</strong> card with the details. <strong>Request Change</strong> is hidden until DOE decides.
+   <img loading="lazy" alt="Pending card" src="screens/m9/08-pending-card.jpg" /></li>
+</ol>
+<h3>Part 2. Discharge a child (Enrollment Manager)</h3>
+<ol>
+<li>Open the child's enrollment, click <strong>Request Change</strong>, choose <strong>Discharge Request</strong> and click <strong>Next</strong>.
+   <img loading="lazy" alt="Discharge form" src="screens/m9/10-discharge-form.jpg" /></li>
+<li>Enter the <strong>Discharge Date/Last Day of Attendance</strong>.</li>
+<li>Click <strong>Upload Files</strong> and add the <strong>Parental Letter of Release</strong>. Wait until it says <strong>Uploaded</strong>.
+   Without the letter you'll see "The Parental Letter of Release is missing."
+   <img loading="lazy" alt="Letter required" src="screens/m9/11-letter-required.jpg" />
+   <img loading="lazy" alt="Letter uploaded" src="screens/m9/12-letter-uploaded.jpg" /></li>
+<li>Choose the <strong>Reason for Discharge</strong>, add a comment and click <strong>Submit</strong>.</li>
+<li>You'll see <strong>Request Submitted</strong>. Click <strong>Finish</strong>.
+   <img loading="lazy" alt="Discharge submitted" src="screens/m9/13-discharge-submitted.jpg" /></li>
+</ol>
+<p>After the discharge date, the child no longer appears on the provider's attendance roster.</p>
+<h3>Part 3. Approve or reject the request (Enrollment Specialist, DOE)</h3>
+<ol>
+<li>Open the request from the enrollment's <strong>Change Requests</strong> list.
+   You'll see the child, site, old and new seat type (or discharge date and reason), and the network's comment.
+   <img loading="lazy" alt="DOE sees request" src="screens/m9/09-doe-sees-request.jpg" /></li>
+<li>Check the details and documents, then approve or reject the request.</li>
+<li><strong>Approved:</strong> the enrollment updates on the effective date (new seat type, or status <strong>Discharged</strong>). The change is sent to OASIS, and to ACCIS for EDY seats.</li>
+<li><strong>Rejected:</strong> the enrollment stays as it was and the network sees DOE's reason.</li>
+</ol><div class="pager"><a href="#m8">← Enrollments</a><a href="#m10">Attendance →</a></div></section><section id="m10" data-t="Attendance" hidden><h2>Module 10. Attendance</h2><div class="meta"><div><b>Who</b>Enrollment Manager (network) <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><strong>Who:</strong> the network's Enrollment Manager records attendance for each provider home and certifies each month.
+<strong>Why:</strong> providers are paid from certified attendance. Every school day in the month must be marked before the month can be certified.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Enrollment Manager</td>
+<td>Mark attendance for the month</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enrollment Manager</td>
+<td>Mark a day the home was closed (and longer closures)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Enrollment Manager</td>
+<td>Review and certify the month</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Attendance codes</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Site closed (with a reason)</td>
+</tr>
+<tr>
+<td>PL</td>
+<td>Professional Learning day (from the calendar)</td>
+</tr>
+<tr>
+<td>–</td>
+<td>EDY-only day (SDY children not in service)</td>
+</tr>
+<tr>
+<td>grey</td>
+<td>Weekend, holiday, not yet, or before the child's first day</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- The provider home has an approved calendar (Module 7) and approved enrollments (Module 8).</p>
+<hr />
+<h3>Part 1. Mark attendance for the month (Enrollment Manager)</h3>
+<ol>
+<li>Click <strong>Attendance</strong>, then <strong>Monthly Attendance</strong>.
+   <img loading="lazy" alt="Attendance menu" src="screens/m10/00-attendance-menu.jpg" /></li>
+<li>Pick the <strong>Site</strong> and the <strong>Month</strong>. You'll see each child, the days of the month, and how many days are still blank.
+   <img loading="lazy" alt="Roster" src="screens/m10/01-roster.jpg" /></li>
+<li>Click a child's day once for <strong>P</strong>, twice for <strong>A</strong>. Changed days are outlined until you save.
+   <img loading="lazy" alt="Mark P and A" src="screens/m10/02-mark-p-a.jpg" /></li>
+<li>To mark the rest present, click <strong>Fill blanks as Present</strong> (or <strong>all present</strong> under a child's name).</li>
+<li>Click <strong>Save</strong>. You'll see <strong>Attendance saved</strong>. Days are saved as a draft and can still be changed.
+   <img loading="lazy" alt="Saved" src="screens/m10/06-saved-ready.jpg" /></li>
+</ol>
+<h3>Part 2. Mark a day the home was closed (Enrollment Manager)</h3>
+<ol>
+<li>Click the day number in the header (for example <strong>18</strong>).
+   <img loading="lazy" alt="Day menu" src="screens/m10/03-day-menu.jpg" /></li>
+<li>Under <strong>Why was the site closed?</strong>, pick a reason and click <strong>Mark everyone closed</strong>.
+   <img loading="lazy" alt="Reason" src="screens/m10/04-closure-reason.jpg" /></li>
+<li>Every child shows <strong>C</strong> on that day. Click <strong>Save</strong>.
+   <img loading="lazy" alt="Closed" src="screens/m10/05-marked-closed.jpg" /></li>
+</ol>
+<p>A home is closed for every child or for none.</p>
+<p><strong>Closures longer than a day</strong>
+- For a closure of several days or months, a closure can be recorded on the home itself instead of marking each day here. Those days then show <strong>C</strong> on the attendance screen by themselves.
+- A <strong>temporary closure</strong> has a reopen date. For FCC homes, temporary closures are reported in CAPS Online.
+- A <strong>permanent closure</strong> means the home will not reopen. No new children can be enrolled there.</p>
+<h3>Part 3. Review and certify the month (Enrollment Manager)</h3>
+<ol>
+<li>When no school day is blank, the month shows <strong>Ready to certify</strong>.</li>
+<li>Click <strong>Attendance</strong>, then <strong>Monthly Review</strong>. Pick the site and month.
+   <img loading="lazy" alt="Monthly review" src="screens/m10/07-monthly-review.jpg" /></li>
+<li>Click <strong>View days</strong> to check each child. Days outlined in red still need to be filled in.</li>
+<li>Tick <strong>I certify that the attendance information… is correct</strong> and click <strong>Certify month</strong>.
+   Without the tick you'll see "Tick the box to certify the attendance."
+   <img loading="lazy" alt="Tick needed" src="screens/m10/08-tick-box-needed.jpg" /></li>
+<li>The month's status changes to <strong>Certified</strong> and the days can no longer be changed.</li>
+</ol><div class="pager"><a href="#m9">← Changes after enrollment</a><a href="#m11">Student screening →</a></div></section><section id="m11" data-t="Student screening" hidden><h2>Module 11. Student screening</h2><div class="meta"><div><b>Who</b>Vendor Admin <span class="ut">External</span><br>Student Screener (add-on) <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><strong>Who:</strong> the vendor admin gives the Student Screening module to the staff who screen children. Those staff fill in each child's screening.
+<strong>Why:</strong> every child must have a developmental screening soon after they start. DOE uses the results to spot children who may need support.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Vendor Admin</td>
+<td>Give someone the Student Screening module</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Student Screener</td>
+<td>Find the child's screening</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Student Screener</td>
+<td>Fill in and submit the screening</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- The child's enrollment has been submitted. ECMS creates the screening for you, with a deadline.
+- Have the screening results and the dates of the child's last medical and dental visits.</p>
+<hr />
+<h3>Part 1. Give someone the Student Screening module (Vendor Admin)</h3>
+<ol>
+<li>Open the person's contact and click <strong>Manage Access</strong>.</li>
+<li>Under <strong>Modules</strong>, tick <strong>Student Screening</strong>. Leave their other ticks as they are.
+   <img loading="lazy" alt="Tick Student Screening" src="screens/m11/01-tick-student-screening.jpg" /></li>
+<li>Click <strong>Save</strong>. You'll see <strong>Access saved</strong>.
+   <img loading="lazy" alt="Access saved" src="screens/m11/02-access-saved.jpg" /></li>
+</ol>
+<h3>Part 2. Find the child's screening (Student Screener)</h3>
+<ol>
+<li>Click <strong>Student Screening</strong> in the top menu. You'll see one screening for each child at your homes, with its status and due date.
+   <img loading="lazy" alt="List" src="screens/m11/03-screening-list.jpg" /></li>
+<li>Click the screening number to open it. The top shows the child, home, enrollment, status and <strong>Screening Deadline</strong>.
+   <img loading="lazy" alt="Form" src="screens/m11/04-screening-form.jpg" /></li>
+</ol>
+<h3>Part 3. Fill in and submit the screening</h3>
+<ol>
+<li><strong>Developmental screening:</strong> answer <strong>Has the child been screened with a developmental screening tool?</strong> If you choose a "No" reason, the rest of the form is not needed.</li>
+<li><strong>Health:</strong> answer the medical home, dental home and immunization questions, and enter the last visit dates.
+   <img loading="lazy" alt="Health" src="screens/m11/05-health.jpg" /></li>
+<li><strong>Screening details:</strong> enter the <strong>Screening Date</strong>. The child's age fills in by itself. Choose the tool. The tool's version fills in from the age; choose the language.</li>
+<li><strong>Score:</strong> enter the raw score. ECMS shows what the score means (for example "Within normal limits").
+   <img loading="lazy" alt="Score" src="screens/m11/06-score.jpg" /></li>
+<li><strong>Social-emotional screening (ASQ:SE-2)</strong> and <strong>Home language survey (EMLLP):</strong> answer each question and fill in the boxes that appear.
+   <img loading="lazy" alt="SE-2 and EMLLP" src="screens/m11/07-se2-emllp.jpg" /></li>
+<li>Add <strong>Notes</strong> if needed (optional).</li>
+<li>Click <strong>Submit</strong> to send it to DOE. You'll see "Record Saved Successfully" and the status becomes <strong>Submitted</strong>. To finish later, click <strong>Save Draft</strong> instead.
+   <img loading="lazy" alt="Saved" src="screens/m11/08-saved.jpg" /></li>
+</ol><div class="pager"><a href="#m10">← Attendance</a><a href="#m12">Coaching logs →</a></div></section><section id="m12" data-t="Coaching logs" hidden><h2>Module 12. Coaching logs</h2><div class="meta"><div><b>Who</b>Education Specialist <span class="ut">External</span><br>Family Worker <span class="ut">External</span><br>Monitoring Specialist <span class="ut">External</span><br>Education Director <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><strong>Who:</strong> Education Specialists, Family Workers and Monitoring Specialists record each visit to a provider home. The Education Director reviews their logs.
+<strong>Why:</strong> coaching logs show what support each provider received, what was agreed, and when the next visit is.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Education Specialist (or Family Worker, Monitoring Specialist)</td>
+<td>Record a visit</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Same</td>
+<td>Complete the log</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Education Director</td>
+<td>Review the team's logs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- You have the coaching role for your network (Module 3).
+- Know the provider home's <strong>Site ID</strong> (for example QCQT).</p>
+<hr />
+<h3>Part 1. Record a visit</h3>
+<ol>
+<li>Click <strong>More</strong>, then <strong>Coaching Log</strong>.
+   <img loading="lazy" alt="More menu" src="screens/m12/01-more-menu.jpg" /></li>
+<li>Click <strong>New</strong>. The form for your role opens (for example <strong>Education Specialist Log</strong>).
+   <img loading="lazy" alt="List" src="screens/m12/02-list.jpg" /></li>
+<li>In <strong>Site</strong>, type the home's full Site ID, then pick it. (If nothing shows, click <strong>Show more results</strong> and <strong>Search</strong>.)
+   <img loading="lazy" alt="Site search" src="screens/m12/03-site-search.jpg" /></li>
+<li>Enter the <strong>Visit date</strong>, <strong>Visit Start time</strong> and <strong>Visit End time</strong>. Answer <strong>Was this a joint visit?</strong> and list any <strong>Other Participants</strong>.
+   <img loading="lazy" alt="Visit" src="screens/m12/04-visit.jpg" /></li>
+<li>Under <strong>What happened</strong>, move the <strong>Primary Visit Focus</strong> and <strong>Strategies Used During Visit</strong> choices to <strong>Chosen</strong>, and write a summary.
+   <img loading="lazy" alt="What happened" src="screens/m12/05-what-happened.jpg" /></li>
+<li>Under <strong>Next steps</strong>, write the <strong>Action Plan Steps</strong>, any <strong>Resources and Referrals</strong>, and the <strong>Next Visit/Check-In Date</strong>.
+   <img loading="lazy" alt="Next steps" src="screens/m12/06-next-steps.jpg" /></li>
+<li>Click <strong>Save</strong>. You'll see "Coaching Log … was created". The <strong>Network</strong> and <strong>Provider</strong> fill in from the site, and the status is <strong>Draft</strong>.
+   <img loading="lazy" alt="Created" src="screens/m12/07-created.jpg" /></li>
+</ol>
+<h3>Part 2. Complete the log</h3>
+<ol>
+<li>When the log is final, click the pencil next to <strong>Status</strong>, choose <strong>Completed</strong> and click <strong>Save</strong>.
+   <img loading="lazy" alt="Completed" src="screens/m12/08-completed.jpg" /></li>
+</ol>
+<h3>Part 3. Review the team's logs (Education Director)</h3>
+<ol>
+<li>Click <strong>More</strong>, then <strong>Coaching Log</strong>, and choose a list view (for example all logs).</li>
+<li>Open a log to read it. You can edit it if something needs correcting.
+   <img loading="lazy" alt="Director view" src="screens/m12/09-ed-director-view.jpg" /></li>
+</ol><div class="pager"><a href="#m11">← Student screening</a><a href="#m13">Incidents →</a></div></section><section id="m13" data-t="Incidents" hidden><h2>Module 13. Incidents</h2><div class="meta"><div><b>Who</b>Network staff <span class="ut">External</span><br>FCC Operations Team <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network) and ECMS FCC app (FCC Operations Team)</div></div><p><strong>Who:</strong> anyone at the network can report an incident at a provider home. The DOE FCC Operations Team can also report one.
+<strong>Why:</strong> DOE must know quickly when a child, staff member or home is at risk, and must keep a record of what happened.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Network staff</td>
+<td>Report an incident in the ECMS Portal</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FCC Operations Team</td>
+<td>Report an incident in the ECMS FCC app</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- If anyone is in immediate danger, call 911 first.
+- Have the home's Site ID, the date, and the names of the people involved.</p>
+<hr />
+<h3>Part 1. Report an incident (network staff, portal)</h3>
+<ol>
+<li>Click <strong>More</strong>, then <strong>Report Incident</strong>. The <strong>Report an Incident</strong> form opens. The right side lists what to include.
+   <img loading="lazy" alt="Form" src="screens/m13/01-report-form.jpg" /></li>
+<li>Enter a short <strong>Subject</strong> and the <strong>Incident Date</strong>. In <strong>Site</strong>, type the Site ID and pick the home. If a child was involved, pick them in <strong>Student</strong>.
+   <img loading="lazy" alt="Site" src="screens/m13/02-site.jpg" /></li>
+<li>Choose the <strong>Category</strong>, then the <strong>Type</strong>, then the <strong>Concern</strong>. Each list depends on the one before it.</li>
+<li>In <strong>Description</strong>, write what happened, in order, and what was done right away.</li>
+<li>Fill in <strong>Reporter Name</strong>, <strong>Observer Name</strong>, <strong>Observer Title</strong>, <strong>Incident Source</strong>, and the observer's email and phone.
+   <img loading="lazy" alt="Details" src="screens/m13/03-details.jpg" /></li>
+<li>If you told another agency, move it to <strong>Chosen</strong> under <strong>Agency Notified</strong>, and add the <strong>Date Notified</strong>, <strong>Agency Contact</strong>, <strong>Agency Case #</strong>, <strong>Caller Name</strong> and <strong>Call Notes</strong>.
+   <img loading="lazy" alt="Agency" src="screens/m13/04-agency.jpg" /></li>
+<li>To attach photos or documents, click <strong>Upload File</strong>.</li>
+<li>Click <strong>Submit</strong>. You'll see "Thank you. Your incident report was submitted." and a case number. Keep the number.
+   <img loading="lazy" alt="Submitted" src="screens/m13/05-submitted.jpg" /></li>
+</ol>
+<h3>Part 2. Report an incident in the ECMS FCC app (FCC Operations Team)</h3>
+<blockquote>
+<p>These steps will be added once the FCC Operations Team can create incidents in the ECMS FCC app. The form asks for the same information as Part 1.</p>
+</blockquote><div class="pager"><a href="#m12">← Coaching logs</a><a href="#m14">Checklists →</a></div></section><section id="m14" data-t="Checklists" hidden><h2>Module 14. Checklists</h2><div class="meta"><div><b>Who</b>FCC Operations Team (DOE) <span class="ut">Internal</span><br>Network Director <span class="ut">External</span><br>Vendor Admin <span class="ut">External</span><br>Checklist Viewer (add-on) <span class="ut">External</span></div><div><b>Where</b>ECMS FCC app (send) and ECMS Portal (answer)</div></div><p><strong>Who:</strong> the DOE FCC Operations Team sends checklists to networks. The Network Director or Vendor Admin answers them in the portal.
+<strong>Why:</strong> DOE uses checklists to collect confirmations from networks (for example safety walkthroughs) in one place, with a due date.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FCC Operations (DOE)</td>
+<td>Build a checklist template</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FCC Operations (DOE)</td>
+<td>Send the checklist to a network</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network Director</td>
+<td>Answer and submit the checklist</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FCC Operations (DOE)</td>
+<td>See the answers</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- Know who in the network should answer (usually the Network Director).
+- Decide the questions, which ones are required, and the deadline.</p>
+<hr />
+<h3>Part 1. Build a checklist template (FCC Operations, ECMS FCC)</h3>
+<ol>
+<li>Open <strong>Checklist Templates</strong> and click <strong>New</strong>.</li>
+<li>Enter a <strong>Checklist Template Name</strong> and <strong>Description</strong>, the <strong>Checklist Template Version</strong> date, <strong>Respondent Type</strong> (<strong>External</strong> for networks), <strong>Status</strong> <strong>Draft</strong>, and the <strong>Start</strong> and <strong>Expire</strong> date/time. Click <strong>Save</strong>.
+   <img loading="lazy" alt="New template" src="screens/m14/01-new-template.jpg" />
+   <img loading="lazy" alt="Template created" src="screens/m14/02-template-created.jpg" /></li>
+<li>Under <strong>Checklist Template Items</strong>, click <strong>New</strong> for each question. Enter the <strong>Sequence</strong> (order), the <strong>Checklist Template Item Label</strong> (the question), tick <strong>Required?</strong> if it must be answered, and choose the <strong>Data Type</strong>: <strong>Boolean</strong> (Yes/No), <strong>Date/Time</strong>, <strong>Text</strong>, <strong>Integer</strong> or <strong>Decimal</strong>. Click <strong>Save &amp; New</strong> to add the next one.
+   <img loading="lazy" alt="New item" src="screens/m14/03-new-item.jpg" />
+   <img loading="lazy" alt="Three items" src="screens/m14/04-three-items.jpg" /></li>
+<li>When the questions are ready, click <strong>Mark Status as Complete</strong> to move the template to <strong>Active</strong>.
+   <img loading="lazy" alt="Active" src="screens/m14/05-active.jpg" /></li>
+</ol>
+<h3>Part 2. Send the checklist (FCC Operations)</h3>
+<ol>
+<li>On the active template, click <strong>Assign Checklist</strong>.</li>
+<li>Pick the <strong>Respondent User</strong>, set the <strong>Expire Date/Time</strong>, and choose how often to remind them (<strong>Notification Frequency</strong>).
+   <img loading="lazy" alt="Assign" src="screens/m14/06-assign.jpg" /></li>
+<li>Click <strong>Send</strong>. The checklist opens with stage <strong>Sent to Respondent</strong>.
+   <img loading="lazy" alt="Sent" src="screens/m14/07-sent.jpg" /></li>
+</ol>
+<h3>Part 3. Answer the checklist (Network Director, portal)</h3>
+<ol>
+<li>Click the bell. You'll see "New Checklist Assigned" with the checklist number. Click it.
+   <img loading="lazy" alt="Notification" src="screens/m14/08-notification.jpg" /></li>
+<li>Answer each question. Questions marked * are required. The counter shows how many are answered.
+   <img loading="lazy" alt="Checklist" src="screens/m14/09-portal-checklist.jpg" /></li>
+<li>To finish later, click <strong>Save</strong>. You'll see "Checklist items saved."
+   <img loading="lazy" alt="Saved" src="screens/m14/10-saved.jpg" /></li>
+<li>When all answers are in, click <strong>Submit</strong>. The stage becomes <strong>Completed</strong> and your answers are shown read-only.
+   <img loading="lazy" alt="Submitted" src="screens/m14/11-submitted.jpg" /></li>
+</ol>
+<h3>Part 4. See the answers (FCC Operations)</h3>
+<ol>
+<li>Open the template, then the checklist under <strong>Checklists</strong>. The stage is <strong>Completed</strong> and the answers show on the <strong>Checklist</strong> tab.</li>
+</ol><div class="pager"><a href="#m13">← Incidents</a><a href="#m15">Reports and dashboards →</a></div></section><section id="m15" data-t="Reports and dashboards" hidden><h2>Module 15. Reports and dashboards</h2><div class="meta"><div><b>Who</b>Every portal user (view) <span class="ut">External</span><br>Enrollment Manager <span class="ut">External</span><br>Vendor Admin <span class="ut">External</span><br>Network Director <span class="ut">External</span><br>FCC Data Team (DOE) <span class="ut">Internal</span><br>FCC Operations (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal home page; ECMS FCC app (Dashboards, Reports)</div></div><p><strong>Who:</strong> everyone who signs in. <strong>Why:</strong> dashboards show what needs your attention (enrollments waiting, attendance to certify, overdue screenings) without searching for it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Network staff (portal)</td>
+<td>Read your home dashboard</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Network staff (portal)</td>
+<td>Open the report behind a tile</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DOE staff (ECMS FCC)</td>
+<td>Read the FCC Network Health dashboard</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DOE staff (ECMS FCC)</td>
+<td>Open, filter and export a report</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- You only see numbers for the sites, children and modules you have access to. Two people in the same network can see different numbers.</p>
+<hr />
+<h3>Part 1. Read your home dashboard (portal)</h3>
+<ol>
+<li>Sign in to the portal. Scroll below the three shortcut boxes to <strong>Overview</strong>.</li>
+<li>Click <strong>Refresh</strong> to load today's numbers. The date under the title shows when they were last loaded.</li>
+<li>The top row shows four counts: <strong>Active children</strong>, <strong>Enrollments needing action</strong> (draft or needs changes), <strong>Attendance to certify</strong> and <strong>Overdue screenings</strong>.
+   <img loading="lazy" alt="Dashboard top" src="screens/m15/01-portal-dashboard-top.jpg" /></li>
+<li>Below, the charts show <strong>Active children by network</strong>, <strong>Enrollments by status</strong>, <strong>This month's attendance by site</strong> and <strong>Monthly certification by site</strong>.
+   <img loading="lazy" alt="Dashboard charts" src="screens/m15/02-portal-dashboard-charts.jpg" /></li>
+</ol>
+<h3>Part 2. Open the report behind a tile</h3>
+<ol>
+<li>Click <strong>View Report</strong> under any tile or chart.</li>
+<li>The report opens in the portal. Use the funnel to filter, and <strong>Export</strong> to download it.
+   <img loading="lazy" alt="Report" src="screens/m15/03-report-view.jpg" /></li>
+</ol>
+<h3>Part 3. FCC Network Health dashboard (DOE)</h3>
+<ol>
+<li>In the ECMS FCC app, click <strong>Dashboards</strong> and open <strong>FCC Network Health</strong>. Click <strong>Refresh</strong>.</li>
+<li>You'll see <strong>Active providers by network</strong>, <strong>FCC enrollments by status</strong>, <strong>Monthly attendance not certified</strong> (by network) and <strong>Open incidents by escalation level</strong>.
+   <img loading="lazy" alt="DOE dashboard" src="screens/m15/04-doe-dashboard.jpg" />
+   <img loading="lazy" alt="DOE dashboard lower" src="screens/m15/05-doe-dashboard-lower.jpg" /></li>
+</ol>
+<h3>Part 4. Open, filter and export a report (DOE)</h3>
+<ol>
+<li>Click <strong>View Report</strong> under a chart, or open <strong>Reports</strong> → <strong>All Folders</strong> → <strong>FCC Home</strong>.</li>
+<li>The report lists each record, grouped. Use the funnel to filter (for example by network), and <strong>Export</strong> to download it to Excel.
+   <img loading="lazy" alt="DOE report" src="screens/m15/06-doe-report.jpg" /></li>
+</ol><div class="pager"><a href="#m14">← Checklists</a><a href="#m16">Administration (DOE only) →</a></div></section><section id="m16" data-t="Administration (DOE only)" hidden><h2>Module 16. Administration (DOE only)</h2><div class="meta"><div><b>Who</b>FCC Data Team (DOE) <span class="ut">Internal</span><br>ECMS system administrators <span class="ut">Internal</span></div><div><b>Where</b>ECMS FCC app; Setup (view only for the FCC Data Team)</div></div><p><strong>Who:</strong> the ECMS support team (system administrators), with the FCC Data Team asking for changes. <strong>Why:</strong> DOE staff need the right team and work queues to see and pick up FCC work.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FCC Data Team</td>
+<td>Check which work queues exist</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FCC Data Team</td>
+<td>Ask for a new DOE user or a team change</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you start</strong>
+- Adding DOE staff, putting them on a team and changing who is in a queue are done by the ECMS support team, not in the ECMS FCC app.
+- Giving <strong>network</strong> staff portal access is done in the portal (Module 3). Setting up a vendor and network is in Module 2.</p>
+<hr />
+<h3>Part 1. Check which work queues exist (view only)</h3>
+<ol>
+<li>Click the gear icon (top right) → <strong>Setup</strong>. In <strong>Quick Find</strong>, type <strong>Queues</strong> and click <strong>Queues</strong>.</li>
+<li>You'll see each queue and what it holds, for example <strong>FCCN Support Team</strong> (calendars and incident cases) and <strong>DECE Network Affiliation Team</strong> (provider applications). You can look but not change them.
+   <img loading="lazy" alt="Queues" src="screens/m16/01-queues-view-only.jpg" /></li>
+<li>If you open <strong>Users</strong>, you'll see "Page not found". Only the ECMS support team can manage users.
+   <img loading="lazy" alt="Users not allowed" src="screens/m16/02-users-not-allowed.jpg" /></li>
+</ol>
+<h3>Part 2. Ask for a new DOE user or a team change</h3>
+<ol>
+<li>Send the ECMS support team the person's name, DOE email, the team they belong to (FCC Data Team, FCC Operations, Enrollment Specialists, Incident Intake) and any queue they should work from.</li>
+<li>After the change, have the person sign in and check they see the right tabs (see the persona table in the Getting started module).</li>
+</ol><div class="pager"><a href="#m15">← Reports and dashboards</a><span></span></div></section></main></div><div id="box" role="dialog" aria-label="Screenshot"><img alt=""></div>
 <script>
-(function(){
-  var fab = document.getElementById('askqFab');
-  var overlay = document.getElementById('askqOverlay');
-  var cancel = document.getElementById('askqCancel');
-  var form = document.getElementById('askqForm');
-  var ctx = document.getElementById('askqContext');
-  var pageField = document.getElementById('askqPageField');
-  var sectionField = document.getElementById('askqSectionField');
-  var subjectField = document.getElementById('askqSubjectField');
-  var submitBtn = document.getElementById('askqSubmit');
-  var success = document.getElementById('askqSuccess');
-  var errorEl = document.getElementById('askqErrorMsg');
-  if (!fab || !overlay) return;
-
-  function currentSection(){
-    var marks = document.querySelectorAll('main h2, main .step');
-    var best = null;
-    var scrollPos = window.scrollY + 160;
-    marks.forEach(function(el){
-      if (el.offsetTop <= scrollPos) best = el;
-    });
-    if (!best) return 'Overview';
-    if (best.classList && best.classList.contains('step')) {
-      var h3 = best.querySelector('h3');
-      if (h3) {
-        var numEl = h3.querySelector('.stepnum');
-        var num = numEl ? numEl.textContent.trim() : '';
-        var clone = h3.cloneNode(true);
-        var cloneNum = clone.querySelector('.stepnum');
-        if (cloneNum) cloneNum.parentNode.removeChild(cloneNum);
-        var label = clone.textContent.replace(/\s+/g, ' ').trim();
-        return (num ? 'Step ' + num + ': ' : '') + label;
-      }
-    }
-    return best.textContent.replace(/\s+/g, ' ').trim();
-  }
-
-  function openModal(){
-    var pageTitle = document.querySelector('h1') ? document.querySelector('h1').textContent.trim() : document.title;
-    var section = currentSection();
-    ctx.textContent = 'Page: ' + pageTitle + '  \u2014  Section: ' + section;
-    pageField.value = pageTitle;
-    sectionField.value = section;
-    subjectField.value = 'ECMS User Guide question \u2014 ' + pageTitle;
-    overlay.classList.add('askq-open');
-    success.style.display = 'none';
-    errorEl.style.display = 'none';
-    document.getElementById('askqMessage').focus();
-  }
-  function closeModal(){ overlay.classList.remove('askq-open'); }
-
-  fab.addEventListener('click', openModal);
-  cancel.addEventListener('click', closeModal);
-  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending\u2026';
-    fetch('https://formspree.io/f/mnpjnqqk', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    }).then(function(res){
-      if (res.ok) {
-        success.style.display = 'block';
-        errorEl.style.display = 'none';
-        form.reset();
-        setTimeout(closeModal, 2200);
-      } else {
-        errorEl.style.display = 'block';
-      }
-    }).catch(function(){
-      errorEl.style.display = 'block';
-    }).finally(function(){
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send question';
-    });
-  });
-})();
+{
+const secs=[...document.querySelectorAll('main section')];
+const links=[...document.querySelectorAll('nav a')];
+const fccn=document.getElementById('fccn'),cbo=document.getElementById('cbobtn'),lock=document.getElementById('cbo'),wrap=document.querySelector('.wrap');
+function show(){
+  const id=(location.hash||'#overview').slice(1);
+  const hit=secs.find(s=>s.id===id)||secs[0];
+  secs.forEach(s=>s.hidden=s!==hit);
+  links.forEach(a=>a.getAttribute('href')==='#'+hit.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=(hit.dataset.t?hit.dataset.t+' · ':'')+document.body.dataset.t;
+  if(location.hash)window.scrollTo(0,0);
+}
+function prog(isCbo){fccn.setAttribute('aria-pressed',!isCbo);cbo.setAttribute('aria-pressed',isCbo);lock.hidden=!isCbo;wrap.hidden=isCbo}
+fccn.addEventListener('click',()=>prog(false));cbo.addEventListener('click',()=>prog(true));
+addEventListener('hashchange',show);show();
+const box=document.getElementById('box'),bi=box.querySelector('img');
+document.addEventListener('click',e=>{if(e.target.matches('main img')){bi.src=e.target.src;bi.alt=e.target.alt;box.style.display='flex'}else if(box.contains(e.target))box.style.display='none'});
+addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'});
+}
 </script>
-
 </body></html>
